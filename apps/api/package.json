@@ -8,7 +8,8 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "db:generate": "prisma generate",
-    "db:push": "prisma db push"
+    "db:push": "prisma db push",
+    "build:cloud": "prisma generate && prisma db push && tsc -p tsconfig.json"
   },
   "dependencies": {
     "@prisma/client": "^6.0.0",
