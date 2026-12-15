@@ -1,4 +1,3 @@
-"use client";
 import Link from "next/link";
 import {ArrowUpRight,ArrowRight,ShieldCheck,Layers,Package,Truck,Settings2,Handshake,Factory,Globe2,CheckCircle2,Box,Download,HardHat,BriefcaseMedical,Dumbbell,Car,Microchip,Footprints,Activity,Mail,Phone,MessageCircle,MoveUpRight,BookOpen,ClipboardList,FileCheck2,BookMarked,Zap,Search,Tag,Headphones,Shield,Leaf,MousePointerClick,Cog,MapPin,Ruler,Palette,Grid3X3} from "lucide-react";
 import {MaterialArt,type ArtVariant} from "./material-art";
