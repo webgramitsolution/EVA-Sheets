@@ -66,10 +66,22 @@ model RFQ {
  message String?
  status String @default("NEW")
  lead Lead?
+ attachments RFQAttachment[]
  createdAt DateTime @default(now())
  updatedAt DateTime @updatedAt
  @@index([createdAt])
  @@index([email])
+}
+model RFQAttachment {
+ id String @id @default(cuid())
+ rfqId String
+ rfq RFQ @relation(fields:[rfqId],references:[id],onDelete:Cascade)
+ filename String @db.VarChar(200)
+ mimeType String @db.VarChar(150)
+ byteSize Int
+ content Bytes @db.LongBlob
+ createdAt DateTime @default(now())
+ @@index([rfqId])
 }
 model Lead {
  id String @id @default(cuid())

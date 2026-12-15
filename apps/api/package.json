@@ -33,7 +33,9 @@
     "@types/nodemailer": "^7.0.0",
     "@types/pdfkit": "^0.13.9",
     "prisma": "^6.0.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "multer": "^2.0.2",
+    "@types/multer": "^2.0.0"
   },
   "devDependencies": {
     "tsx": "^4.19.0"
