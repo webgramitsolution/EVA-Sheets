@@ -1,4 +1,5 @@
 export type ArtVariant =
+  | "resources-hero"
   | "stack" | "roll" | "manufacturing" | "rubber" | "texture"
   | "factory" | "sports" | "auto" | "packaging" | "construction"
   | "medical" | "electronics" | "footwear" | "industrial"
@@ -7,6 +8,7 @@ export type ArtVariant =
   | "quality-reference" | "reference-panels" | "pellets" | "inspection" | "dispatch" | "compression" | "thickness-gauge" | "hardness" | "car-floor" | "eva-high-density" | "eva-blue-roll" | "eva-soft" | "eva-white";
 
 const images: Record<ArtVariant, [file: string, alt: string]> = {
+  "resources-hero": ["resources-hero", "Stacked colored EVA sheets on an industrial worktop"],
   stack: ["stack", "Stack of blue, yellow, red, green and black EVA sheets"],
   roll: ["colors", "Colored foam sheet rolls"],
   manufacturing: ["manufacturing", "Illustration of blue sheet extrusion machinery"],
