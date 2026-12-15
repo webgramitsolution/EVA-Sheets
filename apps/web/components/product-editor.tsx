@@ -14,6 +14,7 @@ const data={name,slug,sku:sku||null,description,categoryId:category||null,publis
 let product=stored;
 if(!product)product=await api("/api/admin/products",{method:"POST",body:JSON.stringify(data)});
 else product=await api("/api/admin/products/"+product.id,{method:"PUT",body:JSON.stringify(data)});
+if(!product)throw Error("Product save returned no record");
 setStored(product);
 if(files.length){const fd=new FormData();files.forEach(f=>fd.append("images",f));const base=process.env.NEXT_PUBLIC_API_URL||"https://api-evasheet.webgramitsolution.com";const response=await fetch(base+"/api/admin/products/"+product.id+"/images",{method:"POST",credentials:"include",body:fd});const result=await response.json();if(!response.ok)throw Error(result.error||"Image upload failed");setImages(v=>[...v,...result]);setFiles([])}
 saved();close();
