@@ -3,7 +3,8 @@ export type ArtVariant =
   | "factory" | "sports" | "auto" | "packaging" | "construction"
   | "medical" | "electronics" | "footwear" | "industrial"
   | "quality" | "colors" | "tiles" | "sheets" | "lab"
-  | "product-stack" | "electrical" | "gym-floor" | "home-hero" | "wet-rubber" | "thickness";
+  | "product-stack" | "electrical" | "gym-floor" | "home-hero" | "wet-rubber" | "thickness"
+  | "quality-reference" | "reference-panels" | "pellets" | "inspection" | "dispatch" | "compression" | "thickness-gauge" | "hardness" | "car-floor" | "eva-high-density" | "eva-blue-roll" | "eva-soft" | "eva-white";
 
 const images: Record<ArtVariant, [file: string, alt: string]> = {
   stack: ["stack", "Stack of blue, yellow, red, green and black EVA sheets"],
@@ -31,6 +32,19 @@ const images: Record<ArtVariant, [file: string, alt: string]> = {
   "home-hero": ["home-hero", "Black rubber roll and curled colored EVA sheets"],
   "wet-rubber": ["wet-rubber", "Water droplets on textured rubber"],
   thickness: ["thickness", "Illustration of a gauge measuring sheet thickness"],
+  "quality-reference": ["quality-reference", "Technician checking a blue EVA sheet with a thickness gauge"],
+  "reference-panels": ["reference-panels", "Textured blue, yellow, red, green and black EVA sheets"],
+  "pellets": ["pellets", "Clear EVA resin pellets"],
+  "inspection": ["inspection", "Gloved hand inspecting a rubber sheet edge"],
+  "dispatch": ["dispatch", "Wrapped and strapped industrial pallet"],
+  "compression": ["compression", "Compression test on a blue foam disc"],
+  "thickness-gauge": ["thickness-gauge", "Digital thickness gauge on a sheet sample"],
+  "hardness": ["hardness", "Shore hardness gauge pressing on rubber"],
+  "car-floor": ["car-floor", "Textured vehicle footwell mat"],
+  "eva-high-density": ["eva-high-density", "Dark high-density EVA slabs"],
+  "eva-blue-roll": ["eva-blue-roll", "Close-up of a blue EVA roll"],
+  "eva-soft": ["eva-soft", "Colorful soft EVA foam sheets"],
+  "eva-white": ["eva-white", "Stacked white EVA sheets"],
 };
 
 export function MaterialArt({

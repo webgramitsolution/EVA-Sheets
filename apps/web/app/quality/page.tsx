@@ -1,6 +1,57 @@
-import Link from "next/link";import {MaterialArt} from "../../components/material-art";import {PageHero,CTA,SectionTitle,FeatureRow,ShieldCheck,Layers,Settings2,ClipboardList,CheckCircle2,Download,Factory,Truck,Ruler} from "../../components/showcase";
-const process=[{title:"Raw Material Review",art:"sheets" as const,desc:"Confirm grade and material specifications."},{title:"Sheet Production",art:"manufacturing" as const,desc:"Review process and dimensional requirements."},{title:"Material Testing",art:"texture" as const,desc:"Verify requirements using approved test documents."},{title:"Final Inspection",art:"quality" as const,desc:"Visual and dimensional inspection before dispatch."},{title:"Packing & Dispatch",art:"factory" as const,desc:"Confirm packaging and delivery instructions."}];
-export default function Quality(){return <main className="ev-site"><PageHero eyebrow="OUR QUALITY" title="Quality You Can" accent="Rely On" description="Specification-led product sourcing and technical documentation for industrial EVA and rubber sheet materials." art="quality" features={[{icon:ShieldCheck,label:"Quality Focus"},{icon:Layers,label:"Material Testing"},{icon:Settings2,label:"Process Review"},{icon:ClipboardList,label:"Documentation"}]}/>
-<section className="ev-container ev-qualityintro"><FeatureRow items={[{icon:ShieldCheck,title:"Material Specifications"},{icon:ClipboardList,title:"Quality Documentation"},{icon:CheckCircle2,title:"Product Verification"},{icon:Factory,title:"Process Controls"}]}/></section>
-<section className="ev-container ev-pad"><SectionTitle kicker="OUR PROCESS" title="A Rigorous Quality Assurance Approach" desc="Quality requirements should be confirmed through the manufacturer’s documented procedures and valid reports."/><div className="ev-processgrid">{process.map((p,i)=><article key={p.title}><div className="ev-processimg"><MaterialArt variant={p.art}/></div><span>{String(i+1).padStart(2,"0")}</span><h3>{p.title}</h3><p>{p.desc}</p></article>)}</div></section>
-<section className="ev-container ev-pad ev-testgrid"><div><div className="ev-minilabel blue">TESTING CAPABILITIES</div><h2>Technical Testing & Validation</h2><p>Actual test equipment, ISO/RoHS/REACH certificates and quality statistics must be supplied and verified before they appear as business claims.</p><Link href="/contact" className="ev-button ev-btnblue">Ask for Test Standards ↗</Link></div>{[{title:"Compression Testing",art:"lab" as const,desc:"Cushioning and load response."},{title:"Thickness Measurement",art:"thickness" as const,desc:"Product dimension verification."},{title:"Hardness Testing",art:"texture" as const,desc:"Material firmness checks."}].map(x=><article key={x.title}><MaterialArt variant={x.art}/><h3>{x.title}</h3><p>{x.desc}</p></article>)}</section><CTA title="Our Quality Commitment" desc="Discuss the technical standards, certifications and test data required for your application."/></main>}
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Gauge, Leaf, ListChecks } from "lucide-react";
+import { MaterialArt, type ArtVariant } from "../../components/material-art";
+import { CTA, PageHero, SectionTitle, ShieldCheck, Layers, Settings2, ClipboardList } from "../../components/showcase";
+
+const process: { title: string; art: ArtVariant; description: string }[] = [
+  { title: "Raw Material Inspection", art: "pellets", description: "Check the raw material grade and specifications." },
+  { title: "In-Process Quality Checks", art: "manufacturing", description: "Review sheet formation and dimensions during production." },
+  { title: "Physical & Performance Testing", art: "texture", description: "Confirm thickness, density, hardness and compression requirements." },
+  { title: "Final Inspection", art: "inspection", description: "Review the finish and dimensions before dispatch." },
+  { title: "Packing & Dispatch", art: "dispatch", description: "Confirm packing and shipment requirements." },
+];
+
+const tests: { title: string; art: ArtVariant; description: string; icon: typeof Gauge }[] = [
+  { title: "Compression Test", art: "compression", description: "Checks load response and cushioning performance.", icon: Gauge },
+  { title: "Thickness Test", art: "thickness-gauge", description: "Measures thickness and uniformity across the sheet.", icon: ListChecks },
+  { title: "Hardness Test", art: "hardness", description: "Measures material firmness on the requested Shore scale.", icon: ShieldCheck },
+];
+
+export default function Quality() {
+  return (
+    <main className="ev-site ev-quality-reference">
+      <PageHero eyebrow="OUR QUALITY" title="Quality You Can" accent="Rely On" art="quality-reference"
+        description="Quality review helps match EVA and rubber sheets to your material, performance and application requirements."
+        features={[{icon:ShieldCheck,label:"Consistent Quality"},{icon:Layers,label:"Material Testing"},{icon:Settings2,label:"Process Control"},{icon:ClipboardList,label:"Industry Standards"}]} />
+      <section className="ev-container ev-quality-standards" aria-label="Quality documentation">
+        <strong>Quality & Compliance Documentation</strong>
+        {[[BadgeCheck,"ISO 9001"],[Leaf,"RoHS"],[ShieldCheck,"REACH"],[ClipboardList,"Test Reports"]].map(([icon, label]) => {
+          const Icon = icon as typeof BadgeCheck;
+          return <Link key={String(label)} href="/contact"><Icon size={27} /><b>{String(label)}</b></Link>;
+        })}
+      </section>
+      <section className="ev-container ev-pad">
+        <SectionTitle kicker="OUR PROCESS" title="A Rigorous Quality Assurance Process"
+          desc="From raw material selection to final dispatch, review the quality checks relevant to your sheet specification." />
+        <div className="ev-processgrid">
+          {process.map((step, index) => <article key={step.title}>
+            <div className="ev-processimg"><MaterialArt variant={step.art} /></div>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            {index < process.length - 1 && <i className="ev-process-arrow" aria-hidden="true"><ArrowRight size={15}/></i>}
+            <h3>{step.title}</h3><p>{step.description}</p>
+          </article>)}
+        </div>
+      </section>
+      <section className="ev-container ev-pad ev-testgrid">
+        <div><div className="ev-minilabel blue">TESTING CAPABILITIES</div><h2>Testing & Validation</h2>
+          <p>Request test methods and reports for the grade and application you need.</p>
+          <Link href="/contact" className="ev-button ev-btnblue">Request Test Standards ↗</Link>
+        </div>
+        {tests.map(({ title, art, description, icon: Icon }) => <article key={title}>
+          <MaterialArt variant={art} /><div className="ev-test-caption"><Icon size={21}/><div><h3>{title}</h3><p>{description}</p></div></div>
+        </article>)}
+      </section>
+      <CTA title="Our Quality Commitment" desc="Discuss the technical standards, compliance documents and test data required for your application." icon={BadgeCheck} />
+    </main>
+  );
+}

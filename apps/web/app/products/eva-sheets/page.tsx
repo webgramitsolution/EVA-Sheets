@@ -1,3 +1,34 @@
-import Link from "next/link";import {PageHero,CTA,SectionTitle,IndustryCards,FeatureRow,ShieldCheck,Layers,Settings2,Palette,Ruler} from "../../../components/showcase";import {ProductCatalogue} from "../../../components/product-catalogue";import {products} from "../../../lib/catalog";import {MaterialArt} from "../../../components/material-art";
-export default function EVA(){return <main className="ev-site"><PageHero eyebrow="EVA SHEETS" title="Premium" accent="EVA Sheets" description="Lightweight, flexible EVA foam sheet materials for industrial and commercial applications." art="stack" features={[{icon:ShieldCheck,label:"Lightweight"},{icon:Layers,label:"Flexible"},{icon:Settings2,label:"Custom Grades"},{icon:Palette,label:"Color Options"}]}/><ProductCatalogue category="eva" items={products.filter(p=>p.category==="eva").map(p=>({...p,art:p.slug==="eva-roll"?"roll":p.slug==="high-density-eva"?"sheets":"stack"}))}/>
-<section className="ev-container ev-pad"><h2>Industries & Uses of EVA Sheets</h2><div className="ev-applicationstrip"><IndustryCards compact/></div></section><section className="ev-container ev-specstrip"><MaterialArt variant="stack"/><div><h2>Key Specification Options</h2><FeatureRow items={[{icon:Ruler,title:"Thickness",subtitle:"As required"},{icon:Layers,title:"Density",subtitle:"Grade-dependent"},{icon:Settings2,title:"Size",subtitle:"Custom dimensions"},{icon:Palette,title:"Colors",subtitle:"Multiple options"}]}/></div></section><CTA title="Need EVA Sheets in Custom Size or Grade?" desc="Share your product dimensions and technical requirements for a quotation."/></main>}
+import Link from "next/link";
+import { Box, Building2, Car, Dumbbell, Feather, Footprints, Grid2X2, Waves } from "lucide-react";
+import { PageHero, CTA, FeatureRow, ShieldCheck, Layers, Settings2, Palette, Ruler } from "../../../components/showcase";
+import { EvaSheetCatalogue } from "../../../components/eva-sheet-catalogue";
+import { MaterialArt, type ArtVariant } from "../../../components/material-art";
+
+const applications: { title: string; art: ArtVariant; icon: typeof Box }[] = [
+  { title:"Footwear", art:"footwear", icon:Footprints },
+  { title:"Packaging", art:"packaging", icon:Box },
+  { title:"Automotive", art:"car-floor", icon:Car },
+  { title:"Sports & Leisure", art:"sports", icon:Dumbbell },
+  { title:"Construction", art:"construction", icon:Building2 },
+  { title:"General & Industrial Use", art:"colors", icon:Grid2X2 },
+];
+
+export default function EVA(){
+  return <main className="ev-site ev-eva-reference">
+    <PageHero eyebrow="EVA SHEETS" title="Premium EVA Sheets" art="reference-panels"
+      description="Lightweight, flexible and durable sheets designed for industrial and commercial applications."
+      features={[{icon:Feather,label:"Lightweight"},{icon:Waves,label:"Flexible"},{icon:ShieldCheck,label:"Durable"},{icon:Layers,label:"Multiple Densities"}]}/>
+    <EvaSheetCatalogue/>
+    <section className="ev-eva-applications"><div className="ev-container">
+      <div><div className="ev-minilabel blue">APPLICATIONS</div><h2>Industries & Uses of EVA Sheets</h2>
+        <p>Explore EVA sheet applications for cushioning, sealing, insulation and protection.</p></div>
+      <div className="ev-eva-use-grid">{applications.map(({title,art,icon:Icon})=>
+        <Link key={title} href={"/request-quote?industry="+encodeURIComponent(title)}><MaterialArt variant={art}/><div><Icon size={20}/><b>{title}</b></div></Link>)}</div>
+    </div></section>
+    <section className="ev-container ev-specstrip ev-eva-specs"><MaterialArt variant="reference-panels"/><div>
+      <h2>Key Specifications</h2>
+      <FeatureRow items={[{icon:Ruler,title:"Thickness",subtitle:"Confirm by grade"},{icon:Layers,title:"Density",subtitle:"Grade-dependent"},{icon:Settings2,title:"Size",subtitle:"Custom sheets or rolls"},{icon:Palette,title:"Colors",subtitle:"Multiple options"},{icon:Box,title:"Grade",subtitle:"Standard / High / Custom"}]}/>
+    </div></section>
+    <CTA title="Need EVA Sheets in Custom Size or Grade?" desc="Share your requirements and get a tailored quotation."/>
+  </main>;
+}

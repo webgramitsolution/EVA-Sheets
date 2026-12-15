@@ -1,5 +1,40 @@
-import Link from "next/link";import {MaterialArt} from "../../components/material-art";import {PageHero,CTA,SectionTitle,IndustryCards,FeatureRow,industryData,ShieldCheck,Layers,Settings2,Truck,Handshake,Headphones} from "../../components/showcase";
-export default function Industries(){return <main className="ev-site"><PageHero eyebrow="INDUSTRIES WE SERVE" title="Reliable EVA & Rubber Sheet Solutions for" accent="Diverse Industries" description="Material options designed for varied industrial applications and technical requirements." art="auto" features={[{icon:ShieldCheck,label:"Durable"},{icon:Layers,label:"Customizable"},{icon:Settings2,label:"Versatile"},{icon:Truck,label:"B2B Supply"}]}/>
-<section className="ev-container ev-pad"><SectionTitle kicker="APPLICATION AREAS" title="Industries We Serve" desc="Explore possible EVA and rubber sheet applications in different industrial sectors."/><IndustryCards/></section>
-<section className="ev-industryfocus"><div className="ev-container ev-industryfocusinner"><div><div className="ev-minilabel light">WHY CHOOSE US</div><h2>Industry-Focused<br/> Material Solutions</h2><p>Match material properties to product requirements with a structured quotation process.</p><Link href="/request-quote" className="ev-button ev-btnblue">Request a Quote ↗</Link></div><div className="ev-focusfeatures">{[{icon:ShieldCheck,label:"Application Support"},{icon:Layers,label:"Material Range"},{icon:Settings2,label:"Custom Specs"},{icon:Truck,label:"Bulk Orders"},{icon:Headphones,label:"Buyer Assistance"}].map(({icon:Icon,label})=><div key={label}><Icon size={29}/><span>{label}</span></div>)}</div></div></section>
-<section className="ev-container ev-pad"><div className="ev-minilabel blue">APPLICATION EXAMPLES</div><h2>Explore Material Use Cases</h2><div className="ev-examplegrid">{industryData.filter(x=>["Footwear","Packaging","Sports & Leisure"].includes(x.title)).map(x=><Link key={x.title} href="/request-quote" className="ev-example"><MaterialArt variant={x.art==="sports"?"gym-floor":x.art}/><div><b>{x.title}</b><p>{x.desc}</p><span>Request Material Advice →</span></div></Link>)}</div></section><CTA title="Need a Solution for Your Industry?" desc="Tell us the application and we will review suitable EVA and rubber sheet options."/></main>}
+import Link from "next/link";
+import { ArrowUpRight, Box, Building2, Car, Cog, Cpu, Dumbbell, Grid2X2, HeartPulse } from "lucide-react";
+import { MaterialArt, type ArtVariant } from "../../components/material-art";
+import { CTA, PageHero, SectionTitle } from "../../components/showcase";
+
+const applications = [
+  { title: "Sports & Fitness", description: "Gym flooring, yoga mats, protective padding and sports equipment.", art: "gym-floor", icon: Dumbbell },
+  { title: "Automotive", description: "Anti-vibration, insulation and cushioning components for automobiles.", art: "car-floor", icon: Car },
+  { title: "Packaging", description: "Protective, shock-absorbent and customized packaging solutions.", art: "packaging", icon: Box },
+  { title: "Construction", description: "Insulation, sealing, flooring and expansion joint applications.", art: "construction", icon: Building2 },
+  { title: "Industrial", description: "Gaskets, seals, lining, cushioning and vibration control.", art: "manufacturing", icon: Cog },
+  { title: "Medical & Healthcare", description: "Cushioning, padding and hygienic applications for medical equipment.", art: "medical", icon: HeartPulse },
+  { title: "Consumer & Lifestyle", description: "Play mats, flooring, crafts and general-purpose applications.", art: "sports", icon: Grid2X2 },
+  { title: "Electronics", description: "Insulating and protective components for electronic products.", art: "electronics", icon: Cpu },
+] satisfies { title: string; description: string; art: ArtVariant; icon: typeof Box }[];
+
+export default function Industries() {
+  return (
+    <main className="ev-site ev-industries-reference">
+      <PageHero eyebrow="INDUSTRIES WE SERVE" title="Reliable EVA & Rubber Sheet Solutions for"
+        accent="Diverse Industries" description="High-performance, durable and customized sheet materials catering to a wide range of industrial applications."
+        art="reference-panels" />
+      <section className="ev-container ev-pad">
+        <SectionTitle title="Our Industry Applications" desc="Explore versatile EVA and rubber sheet solutions for cushioning, protection and insulation across industries." />
+        <div className="ev-industrycards">
+          {applications.map(({ title, description, art, icon: Icon }) => (
+            <Link key={title} href={"/request-quote?industry=" + encodeURIComponent(title)} className="ev-industrycard">
+              <div className="ev-industryimage"><MaterialArt variant={art} /></div>
+              <div className="ev-industrystamp"><Icon size={26} /></div>
+              <div className="ev-industrybody"><h3>{title}</h3><p>{description}</p>
+                <span className="ev-roundarrow"><ArrowUpRight size={16} /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <CTA title="Need a Solution for Your Industry?" desc="Tell us your application and our experts will recommend a suitable EVA and rubber sheet solution." />
+    </main>
+  );
+}
