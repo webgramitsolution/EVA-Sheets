@@ -32,3 +32,14 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
 .ev-premiumproduct{border-radius:0;background:radial-gradient(circle at center,#071f36c7,transparent)}
 .ev-premiumproduct .visual-art{object-position:65% center}
 .ev-refindustries{background:linear-gradient(90deg,#031b32f4,#052944da),url("/media/factory-line.jpg") center/cover no-repeat}
+
+/* Final desktop fit tuning against the approved 16:9 homepage reference */
+@media(min-width:761px){
+.ev-premiumhero,.ev-premiumheroinner{min-height:472px}
+.ev-premiumcopy{width:52%;max-width:560px}
+.ev-premiumcopy h1{font-size:clamp(42px,3.6vw,54px);line-height:1.085;letter-spacing:-.045em}
+.ev-premiumcopy .ev-herosub{font-size:14px;max-width:440px}
+.ev-premiumproduct{left:49%;width:59%;right:-9%}
+.ev-refproductphoto{height:168px}
+}
+@media(max-width:760px){.ev-premiumcopy h1{font-size:clamp(34px,8vw,44px)}}
