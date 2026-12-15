@@ -19,12 +19,18 @@ app.use((req,res,next)=>{if(["POST","PUT","PATCH","DELETE"].includes(req.method)
 const asyncRoute=(fn:(req:Request,res:Response)=>Promise<unknown>)=>(req:Request,res:Response,next:NextFunction)=>{Promise.resolve(fn(req,res)).catch(next)};
 const secret=process.env.SESSION_SECRET||"";
 const cookieName="eva_session";
-type Session={uid:string;role:string};
+type Session={uid:string;role:string;customRole?:boolean};
 declare global {namespace Express {interface Request {admin?:Session}}}
 function tokenSign(s:Session){if(!secret||secret.length<32)throw new Error("SESSION_SECRET must contain at least 32 characters");return jwt.sign(s,secret,{expiresIn:"12h"})}
 const auth=asyncRoute(async(req,res)=>{const raw=req.cookies?.[cookieName];if(!raw){res.status(401).json({error:"Sign in required"});return}let payload:Session;try{payload=jwt.verify(raw,secret) as Session}catch{res.status(401).json({error:"Session expired"});return}const user=await db.user.findUnique({where:{id:payload.uid}});if(!user||!user.active){res.status(401).json({error:"Account inactive"});return}req.admin={uid:user.id,role:user.role};res.locals.authenticated=true;});
-const secured=[async(req:Request,res:Response,next:NextFunction)=>{try{const raw=req.cookies?.[cookieName];if(!raw){res.status(401).json({error:"Sign in required"});return}const payload=jwt.verify(raw,secret) as Session;const user=await db.user.findUnique({where:{id:payload.uid}});if(!user?.active){res.status(401).json({error:"Account inactive"});return}req.admin={uid:user.id,role:user.role};next()}catch{res.status(401).json({error:"Session expired"})}}];
-const access=(roles:string[])=>[(req:Request,res:Response,next:NextFunction)=>{if(!req.admin||(!roles.includes(req.admin.role)&&req.admin.role!=="SUPER_ADMIN")){res.status(403).json({error:"Forbidden"});return}next()}];
+const secured=[async(req:Request,res:Response,next:NextFunction)=>{try{const raw=req.cookies?.[cookieName];if(!raw){res.status(401).json({error:"Sign in required"});return}const payload=jwt.verify(raw,secret) as Session;const user=await db.user.findUnique({where:{id:payload.uid}});if(!user?.active){res.status(401).json({error:"Account inactive"});return}if(user.role!=="SUPER_ADMIN"&&user.roleDefinitionId&&req.path.startsWith("/api/admin/")&&!req.path.startsWith("/api/admin/roles")){
+ const path=req.path.replace("/api/admin/","");
+ const module=path.startsWith("leads")?"LEADS":path.startsWith("dashboard")?"DASHBOARD":path.startsWith("products")||path.startsWith("categories")?"PRODUCTS":path.startsWith("quotations")?"QUOTATIONS":path.startsWith("orders")?"ORDERS":path.startsWith("customers")?"CUSTOMERS":path.startsWith("tasks")?"FOLLOW_UPS":path.startsWith("reports")?"REPORTS":path.startsWith("users")?"USERS":path.startsWith("cms")?"CMS":path.startsWith("rfq")||path.startsWith("attachments")?"LEADS":null;
+ const action=req.method==="GET"?"VIEW":req.method==="POST"?"CREATE":req.method==="DELETE"?"DELETE":"EDIT";
+ if(module){const grant=await db.rolePermission.findUnique({where:{roleId_module_action:{roleId:user.roleDefinitionId,module,action}}});if(!grant){res.status(403).json({error:"Your role does not have "+action+" permission for "+module});return}}
+ }
+ req.admin={uid:user.id,role:user.role,customRole:Boolean(user.roleDefinitionId&&user.role!=="SUPER_ADMIN")};next()}catch{res.status(401).json({error:"Session expired"})}}];
+const access=(roles:string[])=>[(req:Request,res:Response,next:NextFunction)=>{if(!req.admin||(!roles.includes(req.admin.role)&&req.admin.role!=="SUPER_ADMIN"&&!req.admin.customRole)){res.status(403).json({error:"Forbidden"});return}next()}];
 function audit(req:Request,action:string,entity:string,id?:string){void db.auditLog.create({data:{actorId:req.admin?.uid,action,entity,entityId:id}})}
 const stamp=(prefix:string)=>prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+randomBytes(3).toString("hex").toUpperCase();
 app.get("/health",(_req,res)=>res.json({ok:true,service:"eva-rubber-api"}));
@@ -126,7 +132,30 @@ app.post("/api/admin/quotations/:id/send",...secured,...access(["SALES_MANAGER",
 app.post("/api/admin/quotations/:id/convert",...secured,...access(["SALES_MANAGER"]),asyncRoute(async(req,res)=>{const q=await db.quotation.findUnique({where:{id:String(req.params.id)}});if(!q){res.status(404).json({error:"Quotation not found"});return}if(q.status!=="ACCEPTED"){res.status(400).json({error:"Mark quotation ACCEPTED before converting"});return}const order=await db.order.create({data:{number:stamp("ORD"),quotationId:q.id,customerId:q.customerId,total:q.total}}).catch((e:unknown)=>{if(e instanceof Prisma.PrismaClientKnownRequestError&&e.code==="P2002")return null;throw e});if(!order){res.status(409).json({error:"Already converted"});return}audit(req,"CREATE","ORDER",order.id);res.status(201).json(order)}));
 app.patch("/api/admin/quotations/:id/status",...secured,...access(["SALES_MANAGER"]),asyncRoute(async(req,res)=>{const parsed=z.object({status:z.enum(["DRAFT","SENT","ACCEPTED","REJECTED"])}).safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid status"});return}res.json(await db.quotation.update({where:{id:String(req.params.id)},data:parsed.data}))}));
 app.patch("/api/admin/orders/:id",...secured,...access(["SALES_MANAGER"]),asyncRoute(async(req,res)=>{const parsed=z.object({status:z.enum(["CONFIRMED","PROCESSING","READY_FOR_DISPATCH","DISPATCHED","DELIVERED","CANCELLED"])}).safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid status"});return}res.json(await db.order.update({where:{id:String(req.params.id)},data:parsed.data}))}));
-app.get("/api/admin/users",...secured,...access(["SALES_MANAGER"]),asyncRoute(async(_req,res)=>res.json(await db.user.findMany({select:{id:true,name:true,email:true,role:true,active:true,createdAt:true}}))));
+const permissionModules=["DASHBOARD","LEADS","PIPELINE","QUOTATIONS","ORDERS","CUSTOMERS","PRODUCTS","FOLLOW_UPS","REPORTS","USERS","SETTINGS","CMS"];
+const permissionActions=["VIEW","CREATE","EDIT","DELETE","EXPORT","APPROVE"];
+app.get("/api/admin/roles",...secured,...access(["SUPER_ADMIN"]),asyncRoute(async(_req,res)=>{
+ res.json(await db.roleDefinition.findMany({include:{permissions:{select:{module:true,action:true}},users:{select:{id:true,name:true,email:true,active:true}}},orderBy:{name:"asc"}}))
+}));
+const roleSchema=z.object({name:z.string().trim().min(2).max(80),description:z.string().max(250).default(""),active:z.boolean().default(true),permissions:z.array(z.object({module:z.enum(permissionModules as [string,...string[]]),action:z.enum(permissionActions as [string,...string[]])})).max(100)});
+app.post("/api/admin/roles",...secured,...access(["SUPER_ADMIN"]),asyncRoute(async(req,res)=>{
+ const parsed=roleSchema.safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid role settings",details:parsed.error.flatten()});return}
+ const p=parsed.data;const uniq=[...new Map(p.permissions.map(x=>[x.module+"|"+x.action,x])).values()];
+ const record=await db.roleDefinition.create({data:{name:p.name,description:p.description,active:p.active,permissions:{create:uniq}},include:{permissions:true}});audit(req,"CREATE","ROLE",record.id);res.status(201).json(record)
+}));
+app.put("/api/admin/roles/:id",...secured,...access(["SUPER_ADMIN"]),asyncRoute(async(req,res)=>{
+ const parsed=roleSchema.safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid role settings"});return}
+ const id=String(req.params.id),p=parsed.data,uniq=[...new Map(p.permissions.map(x=>[x.module+"|"+x.action,x])).values()];
+ const record=await db.$transaction(async(tx)=>{await tx.rolePermission.deleteMany({where:{roleId:id}});return tx.roleDefinition.update({where:{id},data:{name:p.name,description:p.description,active:p.active,permissions:{create:uniq}},include:{permissions:true}})});
+ audit(req,"UPDATE","ROLE",record.id);res.json(record)
+}));
+app.patch("/api/admin/users/:id/role-definition",...secured,...access(["SUPER_ADMIN"]),asyncRoute(async(req,res)=>{
+ const parsed=z.object({roleDefinitionId:z.string().nullable()}).safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid role selection"});return}
+ if(req.admin?.uid===String(req.params.id)){res.status(400).json({error:"You cannot change your own custom-role assignment"});return}
+ const roleId=parsed.data.roleDefinitionId;if(roleId){const selected=await db.roleDefinition.findFirst({where:{id:roleId,active:true}});if(!selected){res.status(400).json({error:"Role not found or inactive"});return}}
+ const user=await db.user.update({where:{id:String(req.params.id)},data:{roleDefinitionId:roleId},select:{id:true,email:true,roleDefinitionId:true}});audit(req,"ASSIGN_ROLE","USER",user.id);res.json(user)
+}));
+app.get("/api/admin/users",...secured,...access(["SALES_MANAGER"]),asyncRoute(async(_req,res)=>res.json(await db.user.findMany({select:{id:true,name:true,email:true,role:true,roleDefinitionId:true,active:true,createdAt:true}}))));
 app.post("/api/admin/users",...secured,...access(["SUPER_ADMIN"]),asyncRoute(async(req,res)=>{const parsed=z.object({name:z.string().min(2),email:z.string().email(),password:z.string().min(12),role:z.enum(["SUPER_ADMIN","SALES_MANAGER","SALES","PRODUCT_MANAGER","VIEWER"])}).safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid user"});return}const {password,...rest}=parsed.data;const item=await db.user.create({data:{...rest,email:rest.email.toLowerCase(),passwordHash:await bcrypt.hash(password,12)}});audit(req,"CREATE","USER",item.id);res.status(201).json({id:item.id,email:item.email,name:item.name,role:item.role})}));
 app.get("/api/admin/cms",...secured,asyncRoute(async(_req,res)=>res.json(await db.cmsEntry.findMany())));
 app.put("/api/admin/cms/:key",...secured,...access(["PRODUCT_MANAGER"]),asyncRoute(async(req,res)=>{const value=z.unknown().parse(req.body.value);const item=await db.cmsEntry.upsert({where:{key:String(req.params.key)},update:{value:value as Prisma.InputJsonValue},create:{key:String(req.params.key),value:value as Prisma.InputJsonValue}});audit(req,"UPDATE","CMS",item.id);res.json(item)}));
