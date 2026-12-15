@@ -4,6 +4,9 @@ export type ArtVariant="stack"|"roll"|"manufacturing"|"rubber"|"texture"|"factor
 export function MaterialArt({variant="stack",className="",label}:{variant?:ArtVariant,className?:string,label?:string}){
 if(["roll","rubber","manufacturing","industrial"].includes(variant)){return <img className={"visual-art "+className} src="/media/eva-rolls.png" alt={label||"Real EVA sheet roll materials and sheet manufacturing equipment — illustrative reference"} loading={variant==="roll"?"eager":"lazy"}/>}
 if(["factory","quality","lab"].includes(variant)){return <img className={"visual-art "+className} src="/media/factory-line.jpg" alt={label||"Illustrative modern manufacturing equipment — not the client's own factory"} loading="lazy"/>}
+const approvedAssets:Partial<Record<ArtVariant,string>>={stack:"hero-sheets.webp",roll:"product-roll.webp",manufacturing:"factory.webp",rubber:"product-rubber.webp",texture:"product-antiskid.webp",factory:"building.webp",colors:"product-custom.webp",sheets:"product-eva.webp",tiles:"product-eva-detail.webp",industrial:"factory.webp",quality:"factory.webp",lab:"factory.webp"};
+const [assetFailed,setAssetFailed]=React.useState(false);
+if(approvedAssets[variant]&&!assetFailed){return <img className={"visual-art "+className} src={"/media/"+approvedAssets[variant]} alt={label||"Reference-approved illustrative EVA and rubber product imagery"} onError={()=>setAssetFailed(true)} loading={variant==="stack"?"eager":"lazy"}/>}
 const isDark=["roll","rubber","texture","industrial"].includes(variant);
 const colors=["#1268f4","#ffcf17","#f72f38","#05ae84","#17232f"];
 const rollCols=variant==="roll"||variant==="manufacturing"||variant==="industrial"?["#116df9","#101c2d","#f42b3f"]:variant==="colors"?["#9036c5","#ea3160","#056df4"]:["#0b6af1","#172232","#fbc517"];
