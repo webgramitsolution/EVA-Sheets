@@ -1,3 +1,4 @@
+import { SheetQuoteBanner } from "../../../components/sheet-quote-banner";
 import Link from "next/link";
 import { Box, Building2, Car, Dumbbell, Feather, Footprints, Grid2X2, Waves } from "lucide-react";
 import { PageHero, CTA, FeatureRow, ShieldCheck, Layers, Settings2, Palette, Ruler } from "../../../components/showcase";
@@ -29,6 +30,6 @@ export default function EVA(){
       <h2>Key Specifications</h2>
       <FeatureRow items={[{icon:Ruler,title:"Thickness",subtitle:"Confirm by grade"},{icon:Layers,title:"Density",subtitle:"Grade-dependent"},{icon:Settings2,title:"Size",subtitle:"Custom sheets or rolls"},{icon:Palette,title:"Colors",subtitle:"Multiple options"},{icon:Box,title:"Grade",subtitle:"Standard / High / Custom"}]}/>
     </div></section>
-    <CTA title="Need EVA Sheets in Custom Size or Grade?" desc="Share your requirements and get a tailored quotation."/>
+    <SheetQuoteBanner title="Need EVA Sheets in Custom Size or Grade?" description="Share your requirements and get a tailored quotation."/>
   </main>;
 }

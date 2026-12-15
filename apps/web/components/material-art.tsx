@@ -1,4 +1,5 @@
 export type ArtVariant =
+  | "range-hero" | "about-cutting" | "about-warehouse" | "range-nitrile" | "eva-diamond"
   | "resources-hero"
   | "stack" | "roll" | "manufacturing" | "rubber" | "texture"
   | "factory" | "sports" | "auto" | "packaging" | "construction"
@@ -8,6 +9,11 @@ export type ArtVariant =
   | "quality-reference" | "reference-panels" | "pellets" | "inspection" | "dispatch" | "compression" | "thickness-gauge" | "hardness" | "car-floor" | "eva-high-density" | "eva-blue-roll" | "eva-soft" | "eva-white";
 
 const images: Record<ArtVariant, [file: string, alt: string]> = {
+  "range-hero": ["range-hero", "Blue, yellow, red and black textured EVA sheets in an industrial setting"],
+  "about-cutting": ["about-cutting", "Stack of black rubber sheets beside a cutting machine"],
+  "about-warehouse": ["about-warehouse", "Industrial warehouse racks and packed sheets ready for dispatch"],
+  "range-nitrile": ["range-nitrile", "Textured blue sheet stacked on a white sheet"],
+  "eva-diamond": ["eva-diamond", "Black EVA sheet with a raised diamond tread pattern"],
   "resources-hero": ["resources-hero", "Stacked colored EVA sheets on an industrial worktop"],
   stack: ["stack", "Stack of blue, yellow, red, green and black EVA sheets"],
   roll: ["colors", "Colored foam sheet rolls"],
