@@ -105,3 +105,84 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-refproductgrid { grid-auto-rows: 1fr; }
   .ev-refproducttext p { min-height: 0; }
 }
+
+/* Keep catalogue and quotation sidebars within their own sections. */
+@media (min-width: 801px) {
+  .ev-sticky-sidebar {
+    position: sticky;
+    top: 78px;
+    align-self: start;
+    max-height: calc(100dvh - 94px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #b8cfeb transparent;
+    border-radius: 13px;
+  }
+  .ev-catalogwrap > .ev-sticky-sidebar { max-height: min(72dvh, 520px); }
+}
+.ev-contact-map {
+  overflow: hidden;
+  min-height: 228px;
+  border: 1px solid #dce6f1;
+  border-radius: 14px;
+  background: #eef4f8;
+}
+.ev-contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 250px;
+  border: 0;
+}
+
+/* Design palette sampled from the supplied public-page references. */
+:root {
+  --ev-ink: #0b1023;
+  --ev-navy: #041d30;
+  --ev-deep: #021625;
+  --ev-blue: #0665fa;
+  --ev-cyan: #08a7eb;
+  --ev-line: #dce7f3;
+  --ev-pale: #f1f6fc;
+}
+.ev-pagehero { background: linear-gradient(100deg, #031828, #073553); }
+.ev-pagehero .ev-hero-copy h1 { line-height: 1.03; }
+.ev-hero-copy h1 span, .ev-premiumcopy h1 span { color: var(--ev-cyan); }
+.ev-btnblue { background: var(--ev-blue); }
+.ev-sectiontitle h2 { letter-spacing: -.045em; }
+.ev-heroart .visual-art { object-position: 62% center; }
+@media (min-width: 951px) {
+  .ev-pagehero:not(.is-small) .ev-container { min-height: 282px; }
+  .ev-pagehero:not(.is-small) { min-height: 282px; }
+  .ev-pagehero .ev-container { padding-block: 25px; }
+  .ev-heroart { width: 63%; right: -48px; }
+}
+.ev-resource-summary { position: relative; z-index: 2; margin-top: -23px; }
+.ev-resource-summary .ev-feature-row { margin-top: 0; }
+.ev-resourceimage { position: relative; }
+.ev-document-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  top: 9px;
+  left: 11px;
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 10px;
+  font-weight: 750;
+  color: #a81b26;
+  background: white;
+}
+.ev-industrycard, .ev-resourcecards article, .ev-catalogcards article {
+  background: linear-gradient(160deg, #fff, #f2f6fb);
+}
+.ev-industryimage { aspect-ratio: 1.46; height: auto; }
+.ev-industrybody { padding-bottom: 22px; }
+.ev-cta {
+  background: radial-gradient(ellipse at 95% 115%, #1268ac 0%, transparent 48%),
+    linear-gradient(115deg, #052a46, #03192b 63%, #043655);
+}
+@media (min-width: 801px) {
+  .ev-resource-summary .ev-feature-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ev-resource-summary .ev-feature-row > div { flex-direction: column; text-align: center; }
+}

@@ -3,7 +3,7 @@ export type ArtVariant =
   | "factory" | "sports" | "auto" | "packaging" | "construction"
   | "medical" | "electronics" | "footwear" | "industrial"
   | "quality" | "colors" | "tiles" | "sheets" | "lab"
-  | "home-hero" | "wet-rubber" | "thickness";
+  | "product-stack" | "electrical" | "gym-floor" | "home-hero" | "wet-rubber" | "thickness";
 
 const images: Record<ArtVariant, [file: string, alt: string]> = {
   stack: ["stack", "Stack of blue, yellow, red, green and black EVA sheets"],
@@ -21,7 +21,10 @@ const images: Record<ArtVariant, [file: string, alt: string]> = {
   footwear: ["footwear", "Black athletic shoe with a blue foam sole"],
   industrial: ["manufacturing", "Illustration of industrial sheet production"],
   quality: ["quality", "Illustration of a technician measuring a foam sheet"],
-  colors: ["colors", "Purple and red EVA foam rolls"],
+  colors: ["colors", "Blue, red and charcoal foam rolls"],
+  "product-stack": ["product-stack", "Colorful EVA foam sheet samples on a pale studio background"],
+  electrical: ["electrical", "Insulated cable cross sections"],
+  "gym-floor": ["gym-floor", "Textured rubber gym flooring beside dumbbells"],
   tiles: ["tiles", "Stack of custom-cut colored foam sheets"],
   sheets: ["sheets", "Layered grey and white dense foam sheets"],
   lab: ["lab", "Illustration of a foam compression test"],

@@ -6,7 +6,7 @@ export const industryData:{title:string;desc:string;art:ArtVariant;icon:any}[]=[
 {title:"Packaging",desc:"Protective, shock-absorbing and custom-fit packaging materials.",art:"packaging",icon:Package},
 {title:"Automotive",desc:"Vibration damping, insulation and interior cushioning materials.",art:"auto",icon:Car},
 {title:"Sports & Leisure",desc:"Gym mats, play mats and other recreational applications.",art:"sports",icon:Dumbbell},
-{title:"Electrical & Insulation",desc:"Protective and insulating material applications.",art:"electronics",icon:Zap},
+{title:"Electrical & Insulation",desc:"Protective and insulating material applications.",art:"electrical",icon:Zap},
 {title:"Construction",desc:"Expansion joints, padding and sealing applications.",art:"construction",icon:HardHat},
 {title:"Industrial & Engineering",desc:"Gaskets, liners and vibration-management materials.",art:"industrial",icon:Cog},
 {title:"Medical & Healthcare",desc:"Cushioning and padding for healthcare equipment.",art:"medical",icon:BriefcaseMedical},
