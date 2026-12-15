@@ -55,7 +55,7 @@ app.post("/api/rfq-with-file",rfqLimit,uploads.single("file"),asyncRoute(async(r
  const reference=stamp("RFQ");
  const saved=await db.$transaction(async(tx)=>{
   const rfq=await tx.rFQ.create({data:{...parsed.data,reference}});
-  await tx.rFQAttachment.create({data:{rfqId:rfq.id,filename:req.file!.originalname.replace(/[\\/\r\n"]/g,"_").slice(0,200),mimeType:req.file!.mimetype,byteSize:req.file!.size,content:req.file!.buffer}});
+  await tx.rFQAttachment.create({data:{rfqId:rfq.id,filename:req.file!.originalname.replace(/[\\/\r\n"]/g,"_").slice(0,200),mimeType:req.file!.mimetype,byteSize:req.file!.size,content:Uint8Array.from(req.file!.buffer)}});
   await tx.lead.create({data:{reference:stamp("LEAD"),company:rfq.company,name:rfq.name,email:rfq.email,phone:rfq.phone,product:rfq.product,quantity:rfq.quantity,rfqId:rfq.id,source:"WEBSITE",events:{create:{type:"RFQ_CREATED",detail:"RFQ "+reference+" submitted with attachment"}}}});
   return rfq;
  });
