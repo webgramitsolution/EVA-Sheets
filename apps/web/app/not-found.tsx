@@ -1,1 +1,0 @@
-import Link from "next/link";export default function NotFound(){return <main className="container section" style={{minHeight:"55vh",textAlign:"center"}}><p className="eyebrow blue">404 · PAGE NOT FOUND</p><h1>We couldn't find that page.</h1><p>Browse the catalogue or send a quotation request.</p><Link className="btn primary" href="/products">Browse Products →</Link></main>}
