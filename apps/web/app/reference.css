@@ -118,6 +118,7 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
     scrollbar-color: #b8cfeb transparent;
     border-radius: 13px;
   }
+  .ev-catalogwrap:has(> .ev-sticky-sidebar) { min-height: 690px; }
   .ev-catalogwrap > .ev-sticky-sidebar { max-height: min(72dvh, 520px); }
 }
 .ev-contact-map {
