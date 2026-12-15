@@ -79,3 +79,29 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-resourcegrid, .ev-catalogwrap { grid-template-columns: minmax(205px, 27%) minmax(0, 1fr); gap: 24px; }
   .ev-detailmainimage { height: auto; aspect-ratio: 1.35; }
 }
+
+/* Keep the homepage density close to the supplied 1024 px layout. */
+@media (min-width: 951px) {
+  .ev-refsection { padding-block: 23px 18px; }
+  .ev-refsectionheading { margin-bottom: 18px; }
+  .ev-refsectionheading h2 { font-size: clamp(25px, 2.5vw, 34px); margin-block: 4px 6px; }
+  .ev-refsectionheading p { max-width: 490px; }
+  .ev-refproducttext { padding: 10px 14px 12px; }
+  .ev-refproducttext h3 { font-size: 16px; margin-bottom: 4px; }
+  .ev-refproducttext p { min-height: 0; margin-bottom: 8px; line-height: 1.35; }
+  .ev-refindustryinner { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .ev-refindustries { padding-block: 14px; }
+  .ev-refindustrygrid > a { height: clamp(65px, 6.8vw, 92px); gap: 5px; }
+  .ev-refindustrygrid svg { height: 24px; }
+  .ev-refabout { gap: 34px; padding-block: 18px 24px; }
+  .ev-refaboutphoto { height: auto; aspect-ratio: 2.28; }
+  .ev-refaboutcopy h2 { font-size: clamp(23px, 2.45vw, 32px); margin-block: 4px 6px; }
+  .ev-refaboutcopy p { line-height: 1.35; margin-block: 0; }
+  .ev-refaboutfeatures { margin-block: 10px 12px; }
+  .ev-refaboutfeatures svg { margin-bottom: 4px; }
+}
+
+@media (max-width: 425px) {
+  .ev-refproductgrid { grid-auto-rows: 1fr; }
+  .ev-refproducttext p { min-height: 0; }
+}
