@@ -1,4 +1,3 @@
-const path = require('path');
 /** @type {import('next').NextConfig} */
-const nextConfig = { output: 'standalone', outputFileTracingRoot: path.resolve(__dirname, '../..') };
+const nextConfig = { output: "standalone" };
 module.exports = nextConfig;

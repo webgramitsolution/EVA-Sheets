@@ -1,15 +1,12 @@
 {
   "name": "eva-rubber-platform",
   "private": true,
-  "workspaces": [
-    "apps/*"
-  ],
   "scripts": {
-    "dev:web": "npm run dev -w @eva/web",
-    "dev:api": "npm run dev -w @eva/api",
-    "build:web": "npm run build -w @eva/web",
-    "build:api": "npm run build -w @eva/api",
-    "db:generate": "npm run db:generate -w @eva/api",
-    "db:push": "npm run db:push -w @eva/api"
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "npm --prefix apps/api run dev",
+    "build:web": "npm --prefix apps/web run build",
+    "build:api": "npm --prefix apps/api run build",
+    "db:generate": "npm --prefix apps/api run db:generate",
+    "db:push": "npm --prefix apps/api run db:push"
   }
 }
