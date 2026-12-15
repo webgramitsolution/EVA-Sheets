@@ -1,18 +1,5 @@
-import Link from "next/link";
-import {getProducts} from "../../lib/products";
-import {ProductCard} from "../../components/product-card";
-export default async function Products({searchParams}:{searchParams:Promise<{category?:string}>}){
- const {category}=await searchParams;const all=await getProducts();
- const visible=all.filter(p=>!category||p.category===category);
- return <main>
-  <section className="pagehero"><div className="container"><p className="eyebrow">OUR PRODUCTS</p><h1>EVA & Rubber Sheet Product Range</h1><p>Explore industrial sheet materials and request a customized quotation.</p></div></section>
-  <section className="section container cataloglayout">
-    <aside className="categorysidebar"><h3>Product Categories</h3>
-      <Link href="/products">All Products</Link><Link href="/products/eva-sheets">EVA Sheets</Link><Link href="/products/rubber-sheets">Rubber Sheets</Link><Link href="/request-quote" className="btn primary">Request Custom Quote →</Link>
-    </aside>
-    <div><div className="catalogheading"><h2>{category==="eva"?"EVA Sheets":category==="rubber"?"Rubber Sheets":"Our Products"}</h2><span>{visible.length} products</span></div>
-      <div className="productgrid three">{visible.map(p=><ProductCard key={p.slug} product={p}/>)}</div>
-    </div>
-  </section>
- </main>
-}
+import {PageHero,CTA,FeatureRow,ShieldCheck,Layers,Settings2,Truck,Factory} from "../../components/showcase";import {ProductCatalogue} from "../../components/product-catalogue";import {products} from "../../lib/catalog";
+const artMap:Record<string,any>={"eva-foam-sheet":"stack","high-density-eva":"sheets","eva-roll":"roll","industrial-rubber-sheet":"roll","anti-skid-rubber":"texture","custom-cut-sheets":"tiles"};
+export default function Products(){return <main className="ev-site"><PageHero eyebrow="OUR PRODUCTS" title="EVA & Rubber Sheet" accent="Product Range" description="Explore material options for diverse industrial applications and custom requirements." art="stack" features={[{icon:ShieldCheck,label:"Material Options"},{icon:Layers,label:"Multiple Variants"},{icon:Settings2,label:"Custom Specifications"},{icon:Truck,label:"Bulk Enquiries"}]}/>
+<ProductCatalogue items={products.map(p=>({...p,art:artMap[p.slug]}))}/>
+<div className="ev-container"><FeatureRow items={[{icon:Factory,title:"Wide Range",subtitle:"For multiple applications"},{icon:ShieldCheck,title:"Quality Focus",subtitle:"Verified specifications"},{icon:Settings2,title:"Custom Sizes & Grades"},{icon:Truck,title:"B2B Supply",subtitle:"Buyer quotations"}]}/></div><CTA title="Get EVA & Rubber Sheets as per Your Requirement" desc="Share product details and receive a tailored B2B quotation."/></main>}
