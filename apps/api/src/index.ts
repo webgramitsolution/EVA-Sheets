@@ -15,7 +15,7 @@ import PDFDocument from "pdfkit";
 const app=express(),db=new PrismaClient(),origin=process.env.WEB_ORIGIN||"http://localhost:3000";
 app.use(helmet());app.use(cors({origin,credentials:true}));app.use(express.json({limit:"100kb"}));app.use(cookieParser());
 app.use((req,res,next)=>{if(["POST","PUT","PATCH","DELETE"].includes(req.method)&&req.headers.origin&&req.headers.origin!==origin){res.status(403).json({error:"Disallowed origin"});return}next()});
-const asyncRoute=(fn:(req:Request,res:Response)=>Promise<void>)=>(req:Request,res:Response,next:NextFunction)=>{Promise.resolve(fn(req,res)).catch(next)};
+const asyncRoute=(fn:(req:Request,res:Response)=>Promise<unknown>)=>(req:Request,res:Response,next:NextFunction)=>{Promise.resolve(fn(req,res)).catch(next)};
 const secret=process.env.SESSION_SECRET||"";
 const cookieName="eva_session";
 type Session={uid:string;role:string};
