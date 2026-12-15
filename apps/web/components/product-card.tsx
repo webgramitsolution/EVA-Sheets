@@ -1,0 +1,2 @@
+import Link from "next/link";import {Product} from "../lib/catalog";
+export function ProductCard({product}:{product:Product}){return <article className="productcard"><div className={"productimage "+product.color}><span className="sheetstack"><i/><i/><i/><i/></span></div><div className="productbody"><h3>{product.name}</h3><p>{product.description}</p><Link href={"/products/"+product.slug}>View Details →</Link></div></article>}
