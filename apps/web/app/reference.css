@@ -43,3 +43,39 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
 .ev-refproductphoto{height:168px}
 }
 @media(max-width:760px){.ev-premiumcopy h1{font-size:clamp(34px,8vw,44px)}}
+
+/* Shared spacing and proportions from the supplied page designs. */
+.ev-top { background: #031a2c; }
+.ev-header { background: #fff; }
+.ev-footer { background: linear-gradient(135deg, #041f33, #031625); }
+.ev-footergrid h4 { margin-bottom: 12px; }
+.ev-footergrid a:not(.ev-button):not(.ev-brand):not(.ev-outline-green) { margin-block: 5px; }
+.ev-premiumhero::before { content: none; }
+.ev-premiumhero { background-image: linear-gradient(90deg, #041524f5, #061e33c9 48%, #061e3344), url("/media/manufacturing.webp"); }
+.ev-refindustries { background-image: linear-gradient(90deg, #021525f2, #052944cb), url("/media/rubber.webp"); }
+.ev-reference-infrastructure .ev-processimg { aspect-ratio: 1.75; height: auto; }
+.ev-reference-infrastructure article h3 { margin: 10px; text-align: center; font-size: 13px; }
+.ev-reference-infrastructure .ev-processgrid { margin-top: 18px; }
+.ev-reference-applications { background: #f7fbff; }
+
+@media (min-width: 951px) {
+  .ev-container { width: calc(100% - 56px); }
+  .ev-header { height: 56px; }
+  .ev-headerrow { gap: clamp(16px, 2vw, 27px); }
+  .ev-footer { padding-top: 22px; }
+  .ev-footergrid { padding-bottom: 24px; }
+  .ev-pad { padding-block: 24px 30px; }
+  .ev-premiumhero, .ev-premiumheroinner { min-height: clamp(380px, 38vw, 472px); }
+  .ev-premiumcopy { padding-block: 26px 32px; }
+  .ev-premiumcopy .ev-heroactions { margin-block: 18px 24px; }
+  .ev-refproductgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .ev-refproductphoto { height: auto; aspect-ratio: 1.82; }
+  .ev-refstats { padding: 14px 16px; }
+  .ev-pagehero .ev-container { width: calc(100% - 96px); }
+  .ev-pagehero .ev-hero-copy { width: 53%; }
+  .ev-about-main > .ev-photo, .ev-about-strengths > .ev-photo { height: auto; aspect-ratio: 1.8; }
+  .ev-rfq-layout { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); }
+  .ev-contactgrid { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 28px; }
+  .ev-resourcegrid, .ev-catalogwrap { grid-template-columns: minmax(205px, 27%) minmax(0, 1fr); gap: 24px; }
+  .ev-detailmainimage { height: auto; aspect-ratio: 1.35; }
+}

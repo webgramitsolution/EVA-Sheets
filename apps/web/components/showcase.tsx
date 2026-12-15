@@ -9,6 +9,8 @@ export const industryData:{title:string;desc:string;art:ArtVariant;icon:any}[]=[
 {title:"Electrical & Insulation",desc:"Protective and insulating material applications.",art:"electronics",icon:Zap},
 {title:"Construction",desc:"Expansion joints, padding and sealing applications.",art:"construction",icon:HardHat},
 {title:"Industrial & Engineering",desc:"Gaskets, liners and vibration-management materials.",art:"industrial",icon:Cog},
+{title:"Medical & Healthcare",desc:"Cushioning and padding for healthcare equipment.",art:"medical",icon:BriefcaseMedical},
+{title:"Electronics",desc:"Protective packaging and cushioning for electronic components.",art:"electronics",icon:Microchip},
 {title:"General Use",desc:"Multi-purpose sheets for fabrication and custom requirements.",art:"colors",icon:Grid3X3}
 ];
 export const productData:{title:string;slug:string;desc:string;art:ArtVariant;category:string}[]=[
