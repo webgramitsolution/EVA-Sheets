@@ -189,36 +189,6 @@ app.put("/api/admin/settings",...secured,...access(["SUPER_ADMIN"]),asyncRoute(a
  await db.$transaction(entries.map(x=>db.cmsEntry.upsert({where:{key:x.key},update:{value:x.value},create:{key:x.key,value:x.value}})));
  audit(req,"UPDATE","SETTINGS");res.json({success:true})
 }));
-
-const sendLimit=rateLimit({windowMs:3600*1000,limit:20,standardHeaders:"draft-7",legacyHeaders:false});
-app.get("/api/admin/communications",...secured,asyncRoute(async(_req,res)=>{
- const [logs,leads,totalSent,totalFailed]=await Promise.all([
- db.emailLog.findMany({orderBy:{createdAt:"desc"},take:60,select:{id:true,recipient:true,subject:true,status:true,error:true,createdAt:true}}),
- db.lead.findMany({orderBy:{createdAt:"desc"},take:80,select:{id:true,reference:true,name:true,company:true,email:true,phone:true,product:true,status:true,source:true}}),
- db.emailLog.count({where:{status:"SENT"}}),db.emailLog.count({where:{status:"FAILED"}})
- ]);
- res.json({logs,leads,metrics:{sent:totalSent,failed:totalFailed,total:logs.length},smtpConfigured:Boolean(process.env.SMTP_HOST&&process.env.SMTP_USER&&process.env.SMTP_PASS),whatsappApiConfigured:false})
-}));
-app.post("/api/admin/communications/send-email",...secured,...access(["SALES_MANAGER","SALES"]),sendLimit,asyncRoute(async(req,res)=>{
- const parsed=z.object({recipient:z.string().email().max(250),subject:z.string().trim().min(3).max(200),message:z.string().trim().min(5).max(5000)}).safeParse(req.body);
- if(!parsed.success){res.status(400).json({error:"Enter recipient, subject and email body"});return}
- if(!process.env.SMTP_PASS){res.status(503).json({error:"SMTP password is not configured on the backend server"});return}
- const sent=await sendEmail({recipient:parsed.data.recipient,subject:parsed.data.subject,text:parsed.data.message});
- if(!sent){res.status(503).json({error:"SMTP is unavailable"});return}
- audit(req,"SEND_EMAIL","COMMUNICATION");res.json({success:true})
-}));
-app.get("/api/admin/settings",...secured,asyncRoute(async(_req,res)=>{
- const entries=await db.cmsEntry.findMany({where:{key:{startsWith:"business_"}}});
- const profile=Object.fromEntries(entries.map(x=>[x.key,x.value]));
- res.json({profile,integrations:{smtp:{status:process.env.SMTP_PASS&&process.env.SMTP_HOST?"CONFIGURED":"NOT_CONFIGURED"},indiamart:{status:"PENDING_API"},zoho:{status:"PENDING_API"},whatsapp:{status:"PENDING_API"}},security:{sessionCookieHttpOnly:true,rolePermissions:true},backup:{status:"Managed in Hostinger"}});
-}));
-app.put("/api/admin/settings",...secured,...access(["SUPER_ADMIN"]),asyncRoute(async(req,res)=>{
- const parsed=z.object({company:z.string().trim().min(2).max(180),contactEmail:z.string().email().max(180),phone:z.string().max(40).optional(),address:z.string().max(500).optional(),website:z.string().url().max(250).optional(),timezone:z.string().max(80).optional()}).safeParse(req.body);
- if(!parsed.success){res.status(400).json({error:"Invalid business profile settings"});return}
- const entries=Object.entries(parsed.data).map(([k,v])=>({key:"business_"+k,value:String(v||"")}));
- await db.$transaction(entries.map(x=>db.cmsEntry.upsert({where:{key:x.key},update:{value:x.value},create:{key:x.key,value:x.value}})));
- audit(req,"UPDATE","SETTINGS");res.json({success:true})
-}));
 app.get("/api/admin/reports",...secured,asyncRoute(async(_req,res)=>{
  const since=new Date(Date.now()-30*86400000);
  const [byStatus,bySource,byProduct,totalLeads,totalQuotes,totalOrders,revenue,quotesByStatus,ordersByStatus,leadTimeline]=await Promise.all([
