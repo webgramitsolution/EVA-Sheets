@@ -2,6 +2,7 @@
 import React from "react";
 export type ArtVariant="stack"|"roll"|"manufacturing"|"rubber"|"texture"|"factory"|"sports"|"auto"|"packaging"|"construction"|"medical"|"electronics"|"footwear"|"industrial"|"quality"|"colors"|"tiles"|"sheets"|"lab";
 export function MaterialArt({variant="stack",className="",label}:{variant?:ArtVariant,className?:string,label?:string}){
+if(["roll","rubber","manufacturing","industrial"].includes(variant)){return <img className={"visual-art "+className} src="/media/eva-rolls.png" alt={label||"Real EVA sheet roll materials and sheet manufacturing equipment — illustrative reference"} loading={variant==="roll"?"eager":"lazy"}/>}
 const isDark=["roll","rubber","texture","industrial"].includes(variant);
 const colors=["#1268f4","#ffcf17","#f72f38","#05ae84","#17232f"];
 const rollCols=variant==="roll"||variant==="manufacturing"||variant==="industrial"?["#116df9","#101c2d","#f42b3f"]:variant==="colors"?["#9036c5","#ea3160","#056df4"]:["#0b6af1","#172232","#fbc517"];
