@@ -159,7 +159,21 @@ app.get("/api/admin/users",...secured,...access(["SALES_MANAGER"]),asyncRoute(as
 app.post("/api/admin/users",...secured,...access(["SUPER_ADMIN"]),asyncRoute(async(req,res)=>{const parsed=z.object({name:z.string().min(2),email:z.string().email(),password:z.string().min(12),role:z.enum(["SUPER_ADMIN","SALES_MANAGER","SALES","PRODUCT_MANAGER","VIEWER"])}).safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid user"});return}const {password,...rest}=parsed.data;const item=await db.user.create({data:{...rest,email:rest.email.toLowerCase(),passwordHash:await bcrypt.hash(password,12)}});audit(req,"CREATE","USER",item.id);res.status(201).json({id:item.id,email:item.email,name:item.name,role:item.role})}));
 app.get("/api/admin/cms",...secured,asyncRoute(async(_req,res)=>res.json(await db.cmsEntry.findMany())));
 app.put("/api/admin/cms/:key",...secured,...access(["PRODUCT_MANAGER"]),asyncRoute(async(req,res)=>{const value=z.unknown().parse(req.body.value);const item=await db.cmsEntry.upsert({where:{key:String(req.params.key)},update:{value:value as Prisma.InputJsonValue},create:{key:String(req.params.key),value:value as Prisma.InputJsonValue}});audit(req,"UPDATE","CMS",item.id);res.json(item)}));
-app.get("/api/admin/reports",...secured,asyncRoute(async(_req,res)=>{const [byStatus,bySource]=await Promise.all([db.lead.groupBy({by:["status"],_count:{_all:true}}),db.lead.groupBy({by:["source"],_count:{_all:true}})]);res.json({byStatus,bySource})}));
+app.get("/api/admin/reports",...secured,asyncRoute(async(_req,res)=>{
+ const since=new Date(Date.now()-30*86400000);
+ const [byStatus,bySource,byProduct,totalLeads,totalQuotes,totalOrders,revenue,quotesByStatus,ordersByStatus,leadTimeline]=await Promise.all([
+ db.lead.groupBy({by:["status"],_count:{_all:true}}),
+ db.lead.groupBy({by:["source"],_count:{_all:true}}),
+ db.lead.groupBy({by:["product"],_count:{_all:true},orderBy:{_count:{product:"desc"}},take:8}),
+ db.lead.count(),db.quotation.count(),db.order.count(),
+ db.order.aggregate({_sum:{total:true},where:{status:{not:"CANCELLED"}}}),
+ db.quotation.groupBy({by:["status"],_count:{_all:true}}),
+ db.order.groupBy({by:["status"],_count:{_all:true}}),
+ db.lead.findMany({where:{createdAt:{gte:since}},select:{createdAt:true}})
+ ]);
+ const daily=Array.from({length:30},(_,i)=>{const date=new Date(since.getTime()+i*86400000).toISOString().slice(0,10);return {date,count:leadTimeline.filter(l=>l.createdAt.toISOString().slice(0,10)===date).length}});
+ res.json({byStatus,bySource,byProduct,totalLeads,totalQuotes,totalOrders,totalRevenue:Number(revenue._sum.total||0),quotesByStatus,ordersByStatus,conversionRate:totalLeads?Math.round(totalOrders/totalLeads*1000)/10:0,daily});
+}));
 app.use((err:unknown,_req:Request,res:Response,_next:NextFunction)=>{console.error("API error",err instanceof Error?err.message:"Unknown");if(err instanceof Prisma.PrismaClientKnownRequestError&&err.code==="P2025"){res.status(404).json({error:"Record not found"});return}if(err instanceof Prisma.PrismaClientKnownRequestError&&err.code==="P2002"){res.status(409).json({error:"Duplicate record"});return}res.status(500).json({error:"Internal server error"})});
 async function bootstrap(){if(!process.env.ADMIN_BOOTSTRAP_EMAIL||!process.env.ADMIN_BOOTSTRAP_PASSWORD)return;const count=await db.user.count();if(count>0)return;const password=process.env.ADMIN_BOOTSTRAP_PASSWORD;if(password.length<12)throw new Error("Bootstrap password must have at least 12 characters");const hash=await bcrypt.hash(password,12);await db.user.create({data:{name:"Administrator",email:process.env.ADMIN_BOOTSTRAP_EMAIL.toLowerCase(),passwordHash:hash,role:"SUPER_ADMIN"}});console.log("Initial admin account created; remove bootstrap password from runtime configuration")}
 const port=Number(process.env.PORT||process.env.API_PORT||4000);bootstrap().then(()=>app.listen(port,()=>console.log("EVA API on "+port))).catch(e=>{console.error("Failed to start",e);process.exit(1)});
