@@ -110,16 +110,9 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
 @media (min-width: 801px) {
   .ev-sticky-sidebar {
     position: sticky;
-    top: 78px;
+    top: min(78px, calc(100dvh - var(--ev-sidebar-height, 0px) - 16px));
     align-self: start;
-    max-height: calc(100dvh - 94px);
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #b8cfeb transparent;
-    border-radius: 13px;
   }
-  .ev-catalogwrap:has(> .ev-sticky-sidebar) { min-height: 690px; }
-  .ev-catalogwrap > .ev-sticky-sidebar { max-height: min(72dvh, 520px); }
 }
 .ev-contact-map {
   overflow: hidden;
