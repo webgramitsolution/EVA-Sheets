@@ -13,7 +13,13 @@ import ReportDashboard from "../../components/report-dashboard";
 import OrderManager from "../../components/order-manager";
 import CommunicationManager from "../../components/communication-manager";
 import SettingsManager from "../../components/settings-manager";
-const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:4000";
+const configuredApi = process.env.NEXT_PUBLIC_API_URL?.trim();
+const productionApi = "https://api-evasheet.webgramitsolution.com";
+const API = process.env.NODE_ENV === "production"
+  ? configuredApi?.startsWith("https://") && !/^https:\/\/(localhost|127(?:\.\d+){3}|\[::1\])(?=[:/]|$)/i.test(configuredApi)
+    ? configuredApi.replace(/\/+$/, "")
+    : productionApi
+  : configuredApi?.replace(/\/+$/, "") || "http://localhost:4000";
 type Row=Record<string,any>;
 const tabs=["Dashboard","Leads & Inquiries","Sales Pipeline","Quotations","Orders","Customers","Products","Follow-ups & Tasks","Email & WhatsApp","Reports & Analytics","Team & Users","Roles & Permissions","Website CMS","Settings"];
 const endpoints:Record<string,string>={"Dashboard":"dashboard","Leads & Inquiries":"leads","Sales Pipeline":"leads","Quotations":"quotations","Orders":"orders","Customers":"customers","Products":"products","Follow-ups & Tasks":"tasks","Email & WhatsApp":"communications","Reports & Analytics":"reports","Team & Users":"users","Roles & Permissions":"roles","Website CMS":"cms","Settings":"settings"};
