@@ -648,11 +648,11 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-site :is(.ev-pagehero,.ev-premiumhero) {
     --ev-phone-hero-ink: #041a2b;
     --ev-phone-hero-inset: clamp(18px, 6vw, 34px);
-    min-height: 500px;
+    min-height: 0;
     background: var(--ev-phone-hero-ink);
     color: #fff;
   }
-  .ev-site .ev-pagehero.is-small { min-height: 500px; }
+  .ev-site .ev-pagehero.is-small { min-height: 0; }
   .ev-site .ev-pagehero > .ev-container, .ev-site .ev-premiumheroinner {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -670,7 +670,7 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
     display: block;
     width: 100%;
     max-width: none;
-    height: clamp(158px, 43vw, 300px);
+    height: clamp(195px, 56vw, 340px);
     margin: 0;
     object-fit: cover;
     object-position: center;
@@ -684,7 +684,7 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
     grid-row: 2;
     width: 100%;
     max-width: none;
-    padding: 3px var(--ev-phone-hero-inset) 26px;
+    padding: 8px var(--ev-phone-hero-inset) 21px;
   }
   .ev-site :is(.ev-hero-copy,.ev-premiumcopy) h1 {
     max-width: 20ch;
@@ -711,7 +711,10 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
     line-height: 1.48;
   }
   .ev-site .ev-premiumcopy .ev-heroactions { margin-block: 15px 20px; }
-  .ev-site .ev-hero-copy .ev-herofeatures { margin-top: 15px; }
+  .ev-site .ev-hero-copy .ev-herofeatures { width: 100%; margin-top: 15px; gap: 0; }
+  .ev-site .ev-herofeatures > div { flex: 1 1 0; min-width: 0; padding-inline: 4px; }
+  .ev-site .ev-herofeatures small { overflow-wrap: anywhere; }
+  .ev-about-reference .ev-about-summary { margin-top: 12px; }
   .ev-site .ev-detailactions > .ev-button { justify-content: center; flex: 1 1 155px; }
 }
 
