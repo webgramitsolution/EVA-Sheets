@@ -354,3 +354,57 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-resources-reference .ev-resourcegrid { grid-template-columns:minmax(205px,27%) minmax(0,1fr); gap:27px; }
   .ev-resources-reference .ev-resourcecards { margin-top:27px; }
 }
+
+/* Public content shares a small gutter; hero artwork meets the banner edge. */
+:root { --ev-page-gutter: clamp(14px, 2.35vw, 32px); }
+.ev-site .ev-container,
+.ev-header > .ev-container,
+.ev-top > .ev-container,
+.ev-footer > .ev-container {
+  width: calc(100% - var(--ev-page-gutter) * 2);
+  max-width: none;
+}
+.ev-site .ev-pagehero > .ev-container,
+.ev-site .ev-premiumheroinner { position: static; }
+.ev-site .ev-pagehero .ev-heroart {
+  inset: 0 0 0 auto;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  mask-image: linear-gradient(90deg, transparent, #000 32%);
+}
+.ev-site .ev-premiumproduct {
+  inset: 0 0 0 auto;
+  width: 57%;
+  margin: 0;
+}
+.ev-premiumproduct .visual-art { object-position: right center; }
+
+@media (min-width: 1280px) {
+  .ev-site .ev-pagehero:not(.is-small) > .ev-container { min-height: clamp(300px, 23vw, 430px); }
+  .ev-eva-reference .ev-pagehero:not(.is-small) > .ev-container { min-height: clamp(275px, 21vw, 390px); }
+  .ev-quality-reference .ev-pagehero:not(.is-small) > .ev-container { min-height: clamp(340px, 24vw, 455px); }
+}
+@media (max-width: 760px) {
+  .ev-site .ev-pagehero > .ev-container {
+    min-height: 0;
+    align-items: flex-start;
+    padding-block: 24px clamp(145px, 40vw, 220px);
+  }
+  .ev-site .ev-pagehero .ev-hero-copy { width:100%; }
+  .ev-site .ev-pagehero .ev-heroart {
+    inset: auto 0 0;
+    width: 100%;
+    height: clamp(145px, 40vw, 220px);
+    object-position: center;
+    opacity: 1;
+    mask-image: linear-gradient(180deg, transparent, #000 23%);
+  }
+  .ev-site .ev-premiumproduct {
+    inset: auto;
+    width: calc(100% + var(--ev-page-gutter) * 2);
+    margin-inline: calc(-1 * var(--ev-page-gutter));
+  }
+  .ev-premiumproduct .visual-art { object-position: center; }
+}
