@@ -758,3 +758,15 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   }
   .ev-site .ev-premiumcopy .ev-homebenefits > span svg { flex: none; }
 }
+
+@media (max-width: 800px) {
+  .ev-site .ev-premiumheroinner {
+    min-height: 600px;
+    grid-template-rows: minmax(clamp(195px, 56vw, 340px), 1fr) auto;
+  }
+  .ev-site .ev-premiumheroinner > .ev-premiumproduct {
+    height: 100%;
+    min-height: clamp(195px, 56vw, 340px);
+    overflow: hidden;
+  }
+}
