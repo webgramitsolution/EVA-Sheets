@@ -80,10 +80,6 @@ export function Header() {
               <Link href="/request-quote" className="ev-button ev-btnblue ev-mobile-quote" onClick={closeMenu}><FileText size={21} aria-hidden="true"/><span>Request a Quote</span><ArrowRight size={19} aria-hidden="true"/></Link>
               <a className="ev-button ev-whatsapp ev-drawer-whatsapp" href={whatsappInquiry("Hello EVA Rubber Sheet Solutions, I would like to enquire about EVA or rubber sheets.")} target="_blank" rel="noopener noreferrer" onClick={closeMenu}><MessageCircle size={21} aria-hidden="true"/><span>WhatsApp Inquiry</span><ArrowRight size={19} aria-hidden="true"/></a>
             </div>
-            <address className="ev-drawer-contact">
-              <a href={companyPhoneHref}><Phone size={18} aria-hidden="true"/><span>{companyPhone}</span></a>
-              <a href={companyEmailHref}><Mail size={18} aria-hidden="true"/><span>{companyEmail}</span></a>
-            </address>
             <div className="ev-mobile-drawer-wave" aria-hidden="true"/>
           </div>
         </div>
