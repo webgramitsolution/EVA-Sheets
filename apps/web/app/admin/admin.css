@@ -274,3 +274,7 @@ body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { dis
   .eva-main { padding: 11px; }
   .eva-header { flex-wrap: wrap; }
 }
+
+.eva-lead-view { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 13px; }
+.eva-lead-view .eva-action { display:inline-flex; align-items:center; gap:7px; }
+.eva-lead-view .eva-action[aria-pressed="true"] { background:#075ee8; border-color:#075ee8; color:#fff; }

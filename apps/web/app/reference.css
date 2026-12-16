@@ -414,3 +414,8 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.ev-reference-infrastructure article > a { display:block; height:100%; }
+.ev-reference-infrastructure article > a:is(:hover,:focus-visible) h3 { color:#075ee8; }
+.ev-reference-infrastructure article > a:focus-visible { outline:2px solid #075ee8; outline-offset:-2px; }
+.ev-reference-infrastructure h3 svg { vertical-align:middle; }

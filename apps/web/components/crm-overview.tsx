@@ -31,7 +31,7 @@ export default function CrmOverview({data,onCreate,onLeads,onPipeline,onOpen}:{
           <div>{sources.length?sources.map((row,i)=><p className="eva-source-row" key={row.source}><i style={{background:colors[i%colors.length]}}/>{format(row.source)} <b>{count(row._count)}</b></p>):<p>No leads recorded yet.</p>}</div>
         </div>
       </section>
-      <section className="eva-panel eva-overview-panel"><div className="eva-cardhead"><h2>Sales Pipeline</h2><button onClick={onPipeline}>View pipeline <ArrowUpRight size={14}/></button></div>
+      <section className="eva-panel eva-overview-panel"><div className="eva-cardhead"><h2>Lead Stages</h2><button onClick={onPipeline}>View stages <ArrowUpRight size={14}/></button></div>
         {!statuses.length&&<p>No pipeline activity yet.</p>}
         {statuses.map((row,i)=><div className="eva-overview-stage" key={row.status}><span>{format(row.status)}</span><b>{count(row._count)}</b><progress max={Math.max(data.leads??0,1)} value={count(row._count)} style={{accentColor:colors[i%colors.length]}}/></div>)}
       </section>

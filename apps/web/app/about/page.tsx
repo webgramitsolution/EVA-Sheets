@@ -3,12 +3,12 @@ import { ArrowUpRight, CheckCircle2, Factory, Globe2, Handshake, Layers, Mountai
 import { MaterialArt, type ArtVariant } from "../../components/material-art";
 import { FeatureRow, PageHero, SectionTitle } from "../../components/showcase";
 
-const infrastructure: { title: string; art: ArtVariant }[] = [
-  {title:"Sheet Extrusion",art:"manufacturing"},
-  {title:"Sheet Cutting",art:"about-cutting"},
-  {title:"Surface Texturing",art:"texture"},
-  {title:"Lamination & Bonding",art:"reference-panels"},
-  {title:"Packing & Dispatch",art:"about-warehouse"},
+const infrastructure: { title: string; art: ArtVariant; href: string }[] = [
+  {title:"Sheet Extrusion",art:"manufacturing",href:"/products/eva-sheets"},
+  {title:"Sheet Cutting",art:"about-cutting",href:"/products/category/custom-cut-sheets"},
+  {title:"Surface Texturing",art:"texture",href:"/products/category/anti-skid-rubber-sheets"},
+  {title:"Lamination & Bonding",art:"reference-panels",href:"/manufacturing#sheet-processing"},
+  {title:"Packing & Dispatch",art:"about-warehouse",href:"/manufacturing#packaging-dispatch"},
 ];
 
 const values = [
@@ -48,8 +48,9 @@ export default function About() {
     <section className="ev-container ev-pad ev-reference-infrastructure" id="about-infrastructure">
       <SectionTitle kicker="OUR INFRASTRUCTURE" title="Modern Manufacturing Capabilities"
         desc="Explore the processes involved in preparing EVA and rubber sheets, from forming and finishing to packing."/>
-      <div className="ev-processgrid">{infrastructure.map(({title,art})=><article key={title}>
-        <div className="ev-processimg"><MaterialArt variant={art}/></div><h3>{title}</h3>
+      <div className="ev-processgrid">{infrastructure.map(({title,art,href})=><article key={title}>
+        <Link href={href} aria-label={title}>
+        <div className="ev-processimg"><MaterialArt variant={art}/></div><h3>{title} <ArrowUpRight size={13} aria-hidden="true"/></h3></Link>
       </article>)}</div>
     </section>
     <section className="ev-about-values"><div className="ev-container">
