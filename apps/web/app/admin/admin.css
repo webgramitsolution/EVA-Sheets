@@ -245,6 +245,7 @@ body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { dis
 .eva-crm :is(.eva-sidebar,.eva-main) { scroll-behavior: smooth; }
 @supports selector(::-webkit-scrollbar) {
   .eva-crm, .eva-crm * { scrollbar-width: auto; scrollbar-color: auto; }
+  .eva-crm :is(.eva-sidebar,.eva-main,.eva-kanban,.eva-tablewrap):is(:hover,:focus-visible) { scrollbar-color: auto; }
   .eva-crm ::-webkit-scrollbar { width: 4px; height: 4px; }
   .eva-crm ::-webkit-scrollbar-thumb { background: transparent; border-radius: 10px; }
   .eva-crm :is(.eva-sidebar,.eva-main,.eva-kanban,.eva-tablewrap):is(:hover,:focus-visible)::-webkit-scrollbar-thumb { background: #96aabe; }
