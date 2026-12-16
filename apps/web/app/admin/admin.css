@@ -79,3 +79,42 @@ body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { dis
 .eva-record-pagination>span:first-child { margin-right:auto; }
 .eva-record-pagination button,.eva-filters select { padding:7px 9px; border:1px solid #d9e6f3; border-radius:6px; background:#fff; color:#153451; }
 .eva-record-pagination button:disabled { opacity:.5; }
+
+.eva-sidecard.eva-sidecard-image { position:relative; overflow:hidden; padding:0; margin-top:16px; border:1px solid #476987; background:#08243d; }
+.eva-sidecard-image img { display:block; width:100%; aspect-ratio:1.9; object-fit:cover; }
+.eva-sidecard-image>div { padding:12px; }
+.eva-sidecard-image strong { font-size:16px; line-height:1.18; display:block; }
+.eva-sidecard-image a { display:block; text-align:center; background:white; color:#071d34; padding:8px; border-radius:7px; font-weight:800; }
+.eva-inline-editor :is(.eva-qoverlay,.eva-peditoroverlay) { position:static; background:transparent; overflow:visible; }
+.eva-inline-editor :is(.eva-qbuilder,.eva-peditor) { max-width:none; padding:0; margin:0; }
+.eva-record-metrics { grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); }
+.eva-record-status-tabs { margin:0 0 13px; }
+.eva-record-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,290px); gap:13px; align-items:start; }
+.eva-record-layout.single { display:block; }
+.eva-record-layout>.eva-panel { min-width:0; }
+.eva-record-detail { padding:13px; }
+.eva-record-detail header { display:flex; align-items:flex-start; justify-content:space-between; gap:7px; }
+.eva-record-detail header small { color:#1066d0; font-size:10px; font-weight:800; }
+.eva-record-detail h3 { margin:5px 0 10px; }
+.eva-record-detail header button { border:0; background:transparent; color:#153451; cursor:pointer; }
+.eva-record-detail dl { margin:0 0 12px; }
+.eva-record-detail dl>div { padding:7px 0; border-bottom:1px solid #e9eef6; }
+.eva-record-detail dt { color:#587089; font-size:11px; }
+.eva-record-detail dd { margin:4px 0 0; overflow-wrap:anywhere; font-size:13px; }
+.eva-record-photo { width:100%; aspect-ratio:1.35; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+.eva-record-actions { display:flex; gap:7px; flex-wrap:wrap; }
+.eva-record-actions :is(a,button) { display:inline-flex; gap:4px; align-items:center; font-size:12px; }
+.eva-followup.schedule { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.eva-followup.schedule .eva-panel { padding:13px; }
+.eva-followup h3 { display:flex; align-items:center; gap:8px; font-size:15px; margin:0 0 10px; }
+.eva-followup h3 svg { color:#0867ee; }
+.eva-calendar-days { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-top:7px; text-align:center; }
+.eva-calendar-days button { position:relative; padding:6px 2px; border:0; background:#eef5fd; border-radius:4px; color:#123451; }
+.eva-calendar-days button.active { background:#0867ee; color:white; }
+.eva-calendar-days i { position:absolute; right:10%; bottom:10%; width:4px; height:4px; background:#20a869; border-radius:50%; }
+.eva-schedule-item { display:flex; justify-content:space-between; gap:7px; border-bottom:1px solid #dbe8f4; padding:8px 0; font-size:12px; }
+@media(max-width:940px) { .eva-record-layout { grid-template-columns:1fr; } }
+@media(max-width:680px) { .eva-followup.schedule { grid-template-columns:1fr; } }
+.eva-role-query { width:100%; background:white; border:1px solid #dae6f3; border-radius:7px; padding:9px; color:#143451; margin-bottom:7px; }
+.eva-rbacscroll thead,.eva-tablewrap thead { background:#edf4fc; }
+.eva-reportgrid .eva-panel,.eva-orderdetails,.eva-settinggrid>section,.eva-comcolumns>aside { border:1px solid #e0eaf5; box-shadow:0 3px 10px #0b284b0d; }
