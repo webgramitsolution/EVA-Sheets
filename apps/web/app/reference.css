@@ -648,11 +648,11 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-site :is(.ev-pagehero,.ev-premiumhero) {
     --ev-phone-hero-ink: #041a2b;
     --ev-phone-hero-inset: clamp(18px, 6vw, 34px);
-    min-height: 0;
+    min-height: 500px;
     background: var(--ev-phone-hero-ink);
     color: #fff;
   }
-  .ev-site .ev-pagehero.is-small { min-height: 0; }
+  .ev-site .ev-pagehero.is-small { min-height: 500px; }
   .ev-site .ev-pagehero > .ev-container, .ev-site .ev-premiumheroinner {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
