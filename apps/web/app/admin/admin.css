@@ -118,3 +118,146 @@ body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { dis
 .eva-role-query { width:100%; background:white; border:1px solid #dae6f3; border-radius:7px; padding:9px; color:#143451; margin-bottom:7px; }
 .eva-rbacscroll thead,.eva-tablewrap thead { background:#edf4fc; }
 .eva-reportgrid .eva-panel,.eva-orderdetails,.eva-settinggrid>section,.eva-comcolumns>aside { border:1px solid #e0eaf5; box-shadow:0 3px 10px #0b284b0d; }
+
+/* CRM workspace theme */
+.eva-crm {
+  --crm-ink: #13243a;
+  --crm-muted: #53677d;
+  --crm-line: #dce6ef;
+  --crm-blue: #075ee8;
+  --crm-scroll: #9eb4cb;
+  background: #f9f9f9;
+  color: var(--crm-ink);
+  font: 14px/1.45 Inter, "Segoe UI", system-ui, sans-serif;
+}
+.eva-crm :is(input, select, textarea, button) { font-family: inherit; }
+.eva-sidebar {
+  width: 224px;
+  box-sizing: border-box;
+  height: 100dvh;
+  padding: 16px 11px 10px;
+  background: #edf6ff;
+  border-right: 1px solid var(--crm-line);
+  color: var(--crm-ink);
+}
+.eva-sidebar .eva-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 2px 9px;
+  padding: 4px 5px 13px;
+  border-color: var(--crm-line);
+  color: var(--crm-ink);
+  font-size: 18px;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.eva-sidebar .eva-brand b { color: #1466bf; }
+.eva-sidebar .eva-brand small { margin: 4px 0 0; font-size: 8px; letter-spacing: .14em; }
+.eva-brandmark { display: flex; gap: 3px; padding-inline: 4px; }
+.eva-brandmark::before, .eva-brandmark::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 24px;
+  transform: skewX(-22deg);
+  background: #087be7;
+}
+.eva-brandmark::after { background: #05a99d; }
+.eva-sidebar nav { gap: 3px; }
+.eva-sidebar nav button {
+  padding: 8px 9px;
+  gap: 9px;
+  min-height: 34px;
+  border-radius: 7px;
+  color: #273d55;
+  font-size: 12px;
+  font-weight: 580;
+}
+.eva-sidebar nav button svg { width: 16px; height: 16px; }
+.eva-sidebar nav button:hover { background: #dcecff; color: #074786; }
+.eva-sidebar nav button.active { background: var(--crm-blue); color: #fff; }
+.eva-sidecard.eva-sidecard-image {
+  margin: 12px 2px;
+  flex-shrink: 0;
+  border: 1px solid var(--crm-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--crm-ink);
+}
+.eva-sidecard-image img { height: 76px; object-position: center 45%; }
+.eva-sidecard-image > div { padding: 9px; }
+.eva-sidecard-image strong { font-size: 12px; }
+.eva-sidecard-image a { background: #edf6ff; color: #174d86; padding: 5px; }
+.eva-bottom { padding: 9px 5px 0; border-color: var(--crm-line); font-size: 12px; }
+.eva-bottom small { margin: 2px 0 7px; color: var(--crm-muted); }
+.eva-bottom button { color: var(--crm-ink); border-color: var(--crm-line); padding: 5px 9px; }
+.eva-main { padding: 16px 20px; background: #f9f9f9; }
+.eva-header {
+  min-height: 61px;
+  gap: 12px;
+  padding: 9px 0 13px;
+  margin-bottom: 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--crm-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.eva-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.eva-heading > svg { color: var(--crm-blue); flex: none; }
+.eva-header h1 {
+  color: var(--crm-ink);
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 720;
+  letter-spacing: -.038em;
+  margin: 0;
+  line-height: 1.14;
+}
+.eva-header p { color: var(--crm-muted); margin: 3px 0 0; font-size: 12px; }
+.eva-toolbar { color: var(--crm-ink); gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.eva-toolbar button { padding: 6px 9px; }
+.eva-toolbar .eva-profile { width: 29px; height: 29px; background: #e3efff; color: #104f9b; }
+.eva-crm :is(.eva-panel,.eva-settingmenu,.eva-settingmain,.eva-rbacdetails,.eva-orderdetails,.eva-comcolumns>aside) {
+  border: 1px solid var(--crm-line);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px #13243a09;
+}
+.eva-crm :is(.eva-panelhead,.eva-cardhead) { padding: 11px 14px; }
+.eva-crm .eva-overview-panel .eva-cardhead { padding: 0; }
+.eva-overview-grid { gap: 12px; }
+.eva-overview-panel h2 { font-weight: 700; letter-spacing: -.02em; }
+.eva-overview-panel .eva-circle { width: 124px; height: 124px; flex-basis: 124px; }
+.eva-overview-panel .eva-circle > span { width: 82px; height: 82px; }
+.eva-overview-actions button { padding: 9px 5px; font-size: 12px; }
+.eva-pipeline .eva-kanban { gap: 8px; padding-bottom: 10px; }
+.eva-pipeline .eva-kanban > section { min-width: 145px; border-radius: 8px; }
+.eva-crm .eva-tablewrap :is(td,th) { padding-block: 8px; }
+.eva-crm .eva-settingmain > header { margin-bottom: 14px; }
+.eva-crm .eva-settingmenu button { padding-block: 9px; font-weight: 650; }
+.eva-crm :focus-visible { outline: 2px solid #0b62dc; outline-offset: 2px; }
+
+/* One workspace scroll area and one independent navigation scroll area. */
+html:has(.eva-crm), .eva-crm, .eva-crm * {
+  scrollbar-width: thin;
+  scrollbar-color: #9eb4cb transparent;
+}
+html:has(.eva-crm)::-webkit-scrollbar, .eva-crm ::-webkit-scrollbar { width: 6px; height: 6px; }
+html:has(.eva-crm)::-webkit-scrollbar-thumb, .eva-crm ::-webkit-scrollbar-thumb { background: #9eb4cb; border-radius: 12px; }
+html:has(.eva-crm)::-webkit-scrollbar-button, .eva-crm ::-webkit-scrollbar-button { display: none; }
+@media (min-width: 801px) {
+  .eva-crm { height: 100dvh; min-height: 0; overflow: hidden; }
+  .eva-main { min-height: 0; overflow: auto; }
+}
+@media (min-width: 1300px) {
+  .eva-pipeline .eva-kanban > section { min-width: 128px; }
+}
+@media (max-width: 800px) {
+  .eva-crm { display: block; }
+  .eva-sidebar { position: static; width: 100%; height: auto; padding: 8px; }
+  .eva-sidebar nav { display: flex; overflow-x: auto; }
+  .eva-sidebar nav button { min-width: max-content; }
+  .eva-sidecard.eva-sidecard-image { display: none; }
+  .eva-main { padding: 11px; }
+  .eva-header { flex-wrap: wrap; }
+}
