@@ -881,3 +881,25 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-mobile-drawer-wave::before { left: -13%; bottom: -58px; background: linear-gradient(140deg, #e4f3ff, #8ed5ff); transform: rotate(11deg); }
   .ev-mobile-drawer-wave::after { right: -11%; bottom: -60px; background: linear-gradient(135deg, #2ebefd, #0756d8); transform: rotate(-12deg); }
 }
+
+@media (max-width: 800px) {
+  .ev-site .ev-detailactions {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: end;
+    gap: 10px;
+    padding: 12px;
+  }
+  .ev-site .ev-detailactions > .ev-btnblue {
+    grid-column: 2;
+    min-width: 0;
+    min-height: 54px;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 8px;
+    text-align: center;
+    white-space: normal;
+  }
+  .ev-site .ev-detailactions > .ev-btnblue svg { flex-shrink: 0; }
+  .ev-site .ev-detailactions > .ev-whatsapp { grid-column: 1 / -1; }
+}
