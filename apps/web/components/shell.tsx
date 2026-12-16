@@ -69,4 +69,38 @@ export function Header() {
     </header>
   </>;
 }
-export function Footer(){return <footer className="ev-footer"><div className="ev-container"><div className="ev-footergrid"><div className="ev-footerintro"><Brand/><p>Industrial EVA and rubber sheet materials for manufacturers and bulk buyers. Product details and capabilities are confirmed during quotation.</p><div className="ev-foot-social"><Linkedin/><Youtube/><Instagram/></div></div><div><h4>Quick Links</h4>{links.map(([name,href])=><Link key={href} href={href}>{name}</Link>)}</div><div><h4>Our Products</h4>{["EVA Sheets","Rubber Sheets","Anti-Skid Sheets","Custom Cut Sheets"].map((x,i)=><Link href={i===0?"/products/eva-sheets":i===1?"/products/rubber-sheets":"/products"} key={x}>{x}</Link>)}</div><div><h4>Contact Us</h4><p><Mail size={15}/> info@webgramitsolution.com</p><p><MapPin size={15}/> India · Client location pending</p><Link href="/contact" className="ev-outline-green"><MessageCircle size={17}/> Send an Inquiry</Link></div><div><h4>Request a Quote</h4><p>Share product specifications for a tailored B2B quotation.</p><Link href="/request-quote" className="ev-button ev-btnwhite">Request a Quote <ArrowUpRight size={16}/></Link></div></div><div className="ev-copyright"><span>© {new Date().getFullYear()} EVA Rubber Sheet Solutions. Client information pending verification.</span><span><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms">Terms & Conditions</Link><Link href="/sitemap.xml">Sitemap</Link></span></div></div></footer>}
+function FooterSocials() {
+  return <div className="ev-foot-social" aria-label="Social channels pending verification">
+    <Linkedin aria-hidden="true"/><Youtube aria-hidden="true"/><Instagram aria-hidden="true"/>
+  </div>;
+}
+
+export function Footer() {
+  const sections = [
+    {title:"Quick Links",content:links.map(([name,href])=><Link key={href} href={href}>{name}</Link>)},
+    {title:"Our Products",content:[
+      ["EVA Sheets","/products/eva-sheets"],
+      ["Rubber Sheets","/products/rubber-sheets"],
+      ["Anti-Skid Sheets","/products/category/anti-skid-rubber-sheets"],
+      ["Custom Cut Sheets","/products/category/custom-cut-sheets"],
+    ].map(([name,href])=><Link href={href} key={href}>{name}</Link>)},
+    {title:"Contact Us",content:<><p><Mail size={15}/> info@webgramitsolution.com</p><p><MapPin size={15}/> India · Client location pending</p><Link href="/contact" className="ev-outline-green"><MessageCircle size={17}/> Send an Inquiry</Link></>},
+    {title:"Request a Quote",content:<><p>Share product specifications for a tailored B2B quotation.</p><Link href="/request-quote" className="ev-button ev-btnwhite">Request a Quote <ArrowUpRight size={16}/></Link></>},
+  ];
+
+  return <footer className="ev-footer"><div className="ev-container">
+    <div className="ev-footergrid">
+      <div className="ev-footerintro"><div className="ev-footer-brand-row"><Brand/><FooterSocials/></div>
+        <p>Industrial EVA and rubber sheet materials for manufacturers and bulk buyers. Product details and capabilities are confirmed during quotation.</p>
+      </div>
+      {sections.map(({title,content})=><div className="ev-footer-desktop-section" key={title}><h4>{title}</h4>{content}</div>)}
+    </div>
+    <div className="ev-mobile-footer" aria-label="Footer sections">
+      {sections.map(({title,content})=><details key={title}>
+        <summary>{title}<ChevronDown size={17} aria-hidden="true"/></summary>
+        <div className="ev-mobile-footer-content">{content}</div>
+      </details>)}
+    </div>
+    <div className="ev-copyright"><span>© {new Date().getFullYear()} EVA Rubber Sheet Solutions. Client information pending verification.</span><span><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms">Terms &amp; Conditions</Link><Link href="/sitemap.xml">Sitemap</Link></span></div>
+  </div></footer>;
+}
