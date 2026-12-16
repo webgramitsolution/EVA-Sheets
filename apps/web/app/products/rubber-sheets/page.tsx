@@ -1,3 +1,4 @@
+import { PublishedProducts } from "../../../components/published-products";
 import Link from "next/link";
 import { Building2, Car, Cog, Dumbbell } from "lucide-react";
 import { PageHero, FeatureRow, ShieldCheck, Layers, Settings2, Palette, Ruler } from "../../../components/showcase";
@@ -18,6 +19,7 @@ export default function Rubber() {
       description="Durable rubber sheet materials for industrial applications, with smooth, textured and custom-cut options."
       features={[{icon:ShieldCheck,label:"Industrial Grade"},{icon:Layers,label:"Surface Options"},{icon:Settings2,label:"Custom Sizes"},{icon:Palette,label:"Multiple Grades"}]}/>
     <ProductRange rubberOnly/>
+    <PublishedProducts category="rubber-sheets" title="Rubber Sheet Catalogue"/>
     <section className="ev-eva-applications"><div className="ev-container">
       <div><div className="ev-minilabel blue">APPLICATIONS</div><h2>Industries & Uses of Rubber Sheets</h2><p>Explore sealing, flooring, vibration control and protective applications.</p></div>
       <div className="ev-eva-use-grid ev-rubber-uses">{applications.map(({title,art,icon:Icon})=>

@@ -1,3 +1,4 @@
+import { PublishedProducts } from "../../../components/published-products";
 import { SheetQuoteBanner } from "../../../components/sheet-quote-banner";
 import Link from "next/link";
 import { Box, Building2, Car, Dumbbell, Feather, Footprints, Grid2X2, Waves } from "lucide-react";
@@ -20,6 +21,7 @@ export default function EVA(){
       description="Lightweight, flexible and durable sheets designed for industrial and commercial applications."
       features={[{icon:Feather,label:"Lightweight"},{icon:Waves,label:"Flexible"},{icon:ShieldCheck,label:"Durable"},{icon:Layers,label:"Multiple Densities"}]}/>
     <EvaSheetCatalogue/>
+    <PublishedProducts category="eva-sheets" title="EVA Sheet Catalogue"/>
     <section className="ev-eva-applications"><div className="ev-container">
       <div><div className="ev-minilabel blue">APPLICATIONS</div><h2>Industries & Uses of EVA Sheets</h2>
         <p>Explore EVA sheet applications for cushioning, sealing, insulation and protection.</p></div>

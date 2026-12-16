@@ -1,4 +1,5 @@
 export type ArtVariant =
+  | "catalog-anti-skid" | "catalog-co-polymer" | "catalog-nitrile" | "catalog-custom-cut"
   | "range-hero" | "about-cutting" | "about-warehouse" | "range-nitrile" | "eva-diamond"
   | "resources-hero"
   | "stack" | "roll" | "manufacturing" | "rubber" | "texture"
@@ -9,6 +10,10 @@ export type ArtVariant =
   | "quality-reference" | "reference-panels" | "pellets" | "inspection" | "dispatch" | "compression" | "thickness-gauge" | "hardness" | "car-floor" | "eva-high-density" | "eva-blue-roll" | "eva-soft" | "eva-white";
 
 const images: Record<ArtVariant, [file: string, alt: string]> = {
+  "catalog-anti-skid": ["catalog-anti-skid", "Illustration of studded anti-skid rubber sheeting"],
+  "catalog-co-polymer": ["catalog-co-polymer", "Illustration of stacked EVA co-polymer sheets"],
+  "catalog-nitrile": ["catalog-nitrile", "Illustration of rolled nitrile rubber sheeting"],
+  "catalog-custom-cut": ["catalog-custom-cut", "Illustration of sheets and gaskets cut to shape"],
   "range-hero": ["range-hero", "Blue, yellow, red and black textured EVA sheets in an industrial setting"],
   "about-cutting": ["about-cutting", "Stack of black rubber sheets beside a cutting machine"],
   "about-warehouse": ["about-warehouse", "Industrial warehouse racks and packed sheets ready for dispatch"],

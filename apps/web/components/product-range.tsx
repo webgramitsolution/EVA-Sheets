@@ -3,17 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ChevronRight, Download, Layers, Search } from "lucide-react";
-import { MaterialArt, type ArtVariant } from "./material-art";
+import { productCategories as categories } from "../lib/product-categories";
+import { MaterialArt } from "./material-art";
 import { StickySidebar } from "./sticky-sidebar";
 
-const categories: { title: string; description: string; art: ArtVariant; href: string; detailHref?: string }[] = [
-  { title: "EVA Sheets", description: "Lightweight, flexible sheets in various densities, thicknesses and colors.", art: "product-stack", href: "/products/eva-sheets" },
-  { title: "Rubber Sheets", description: "Wear-resistant rubber sheets for industrial and commercial applications.", art: "rubber", href: "/products/rubber-sheets", detailHref: "/products/industrial-rubber-sheet" },
-  { title: "Anti-Skid Rubber Sheets", description: "Textured sheets for industrial and high-traffic surfaces.", art: "texture", href: "/products/anti-skid-rubber" },
-  { title: "EVA Co-Polymer Sheets", description: "Explore EVA grades for applications requiring durability and flexibility.", art: "eva-high-density", href: "/request-quote?product=EVA%20Co-Polymer%20Sheets" },
-  { title: "Nitrile Rubber Sheets", description: "Request nitrile grades for applications with oil or abrasion exposure.", art: "range-nitrile", href: "/request-quote?product=Nitrile%20Rubber%20Sheets" },
-  { title: "Custom Cut Sheets", description: "Specify the sizes, thicknesses, colors and densities you need.", art: "tiles", href: "/products/custom-cut-sheets" },
-];
+
 
 export function ProductRange({ rubberOnly = false }: { rubberOnly?: boolean }) {
   const [query, setQuery] = useState("");
@@ -41,7 +35,7 @@ export function ProductRange({ rubberOnly = false }: { rubberOnly?: boolean }) {
         {matches.map(item => <article key={item.title}>
           <Link href={rubberOnly ? item.detailHref ?? item.href : item.href} aria-label={item.title} className="ev-catalogimage"><MaterialArt variant={item.art}/></Link>
           <div><h3>{item.title}</h3><p>{item.description}</p><div className="ev-catalogactions"><Link href={rubberOnly ? item.detailHref ?? item.href : item.href}>
-            {item.href.startsWith("/request-quote") ? "Request Details" : "View Details"} <ArrowRight size={14}/>
+            View Details <ArrowRight size={14}/>
           </Link></div></div>
         </article>)}
       </div>

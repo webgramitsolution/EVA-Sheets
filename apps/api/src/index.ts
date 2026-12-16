@@ -82,8 +82,8 @@ app.get("/api/admin/rfq/attachments/:id/download",...secured,asyncRoute(async(re
  res.setHeader("Content-Disposition",'attachment; filename="'+found.filename.replace(/[\r\n"\\]/g,"_")+'"');
  res.send(Buffer.from(found.content));
 }));
-app.get("/api/products",asyncRoute(async(_req,res)=>{res.json(await db.product.findMany({where:{published:true},include:{category:true,imageFiles:{select:{id:true,filename:true,mimeType:true,sortOrder:true}}},orderBy:{createdAt:"desc"},take:100}))}));
-app.get("/api/products/:slug",asyncRoute(async(req,res)=>{const product=await db.product.findUnique({where:{slug:String(req.params.slug)},include:{category:true,imageFiles:{select:{id:true,filename:true,mimeType:true,sortOrder:true}}}});if(!product||!product.published){res.status(404).json({error:"Product not found"});return}res.json(product)}));
+app.get("/api/products",asyncRoute(async(req,res)=>{const slug=typeof req.query.category==="string"?req.query.category:undefined;res.json(await db.product.findMany({where:{published:true,...(slug?{category:{slug}}:{})},include:{category:true,imageFiles:{orderBy:{sortOrder:"asc"},select:{id:true,filename:true,mimeType:true,sortOrder:true}}},orderBy:{createdAt:"desc"},take:100}))}));
+app.get("/api/products/:slug",asyncRoute(async(req,res)=>{const product=await db.product.findUnique({where:{slug:String(req.params.slug)},include:{category:true,imageFiles:{orderBy:{sortOrder:"asc"},select:{id:true,filename:true,mimeType:true,sortOrder:true}}}});if(!product||!product.published){res.status(404).json({error:"Product not found"});return}res.json(product)}));
 app.get("/api/admin/dashboard",...secured,asyncRoute(async(_req,res)=>{const [leads,rfqs,customers,quotations,orders,tasks,latest]=await Promise.all([db.lead.count(),db.rFQ.count(),db.customer.count(),db.quotation.count(),db.order.count(),db.task.count({where:{status:"OPEN"}}),db.lead.findMany({orderBy:{createdAt:"desc"},take:8})]);const [bySource,byStatus]=await Promise.all([db.lead.groupBy({by:["source"],_count:{_all:true}}),db.lead.groupBy({by:["status"],_count:{_all:true}})]);res.json({leads,rfqs,customers,quotations,orders,tasks,latest,bySource,byStatus})}));
 app.get("/api/admin/leads",...secured,asyncRoute(async(req,res)=>{const status=typeof req.query.status==="string"?req.query.status:undefined;res.json(await db.lead.findMany({where:status?{status}:undefined,orderBy:{createdAt:"desc"},take:200,include:{assignedTo:{select:{id:true,name:true}},rfq:true}}))}));
 app.post("/api/admin/leads",...secured,...access(["SALES_MANAGER","SALES"]),asyncRoute(async(req,res)=>{const parsed=z.object({company:z.string().min(2),name:z.string().min(2),email:z.string().email().optional(),phone:z.string().optional(),product:z.string().optional(),quantity:z.string().optional(),source:z.enum(["MANUAL","INDIAMART","EMAIL","WHATSAPP"]).default("MANUAL")}).safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid lead"});return}const item=await db.lead.create({data:{...parsed.data,reference:stamp("LEAD"),events:{create:{type:"CREATED",detail:"Lead created manually"}}}});audit(req,"CREATE","LEAD",item.id);res.status(201).json(item)}));
@@ -97,8 +97,8 @@ app.post("/api/admin/categories",...secured,...access(["PRODUCT_MANAGER"]),async
 }));
 app.get("/api/admin/products",...secured,asyncRoute(async(_req,res)=>res.json(await db.product.findMany({include:{category:true,imageFiles:{select:{id:true,filename:true,sortOrder:true}}},orderBy:{updatedAt:"desc"}}))));
 const productSchema=z.object({name:z.string().min(2).max(200),slug:z.string().regex(/^[a-z0-9-]+$/),description:z.string().default(""),sku:z.string().nullable().optional(),categoryId:z.string().nullable().optional(),published:z.boolean().default(false),price:z.number().nonnegative().nullable().optional(),specifications:z.record(z.string(),z.unknown()).optional()});
-app.post("/api/admin/products",...secured,...access(["PRODUCT_MANAGER"]),asyncRoute(async(req,res)=>{const parsed=productSchema.safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid product",issues:parsed.error.flatten()});return}const item=await db.product.create({data:{...parsed.data,specifications:parsed.data.specifications as Prisma.InputJsonValue|undefined}});audit(req,"CREATE","PRODUCT",item.id);res.status(201).json(item)}));
-app.put("/api/admin/products/:id",...secured,...access(["PRODUCT_MANAGER"]),asyncRoute(async(req,res)=>{const parsed=productSchema.safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid product"});return}const item=await db.product.update({where:{id:String(req.params.id)},data:{...parsed.data,specifications:parsed.data.specifications as Prisma.InputJsonValue|undefined}});audit(req,"UPDATE","PRODUCT",item.id);res.json(item)}));
+app.post("/api/admin/products",...secured,...access(["PRODUCT_MANAGER"]),asyncRoute(async(req,res)=>{const parsed=productSchema.safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid product",issues:parsed.error.flatten()});return}if(parsed.data.published&&!parsed.data.categoryId){res.status(400).json({error:"Select a product category before publishing"});return}if(["eva-sheets","rubber-sheets","category"].includes(parsed.data.slug)){res.status(400).json({error:"Choose a product slug different from the category URL"});return}if(parsed.data.categoryId&&!await db.category.findUnique({where:{id:parsed.data.categoryId},select:{id:true}})){res.status(400).json({error:"Product category does not exist"});return}const item=await db.product.create({data:{...parsed.data,specifications:parsed.data.specifications as Prisma.InputJsonValue|undefined}});audit(req,"CREATE","PRODUCT",item.id);res.status(201).json(item)}));
+app.put("/api/admin/products/:id",...secured,...access(["PRODUCT_MANAGER"]),asyncRoute(async(req,res)=>{const parsed=productSchema.safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Invalid product"});return}if(parsed.data.published&&!parsed.data.categoryId){res.status(400).json({error:"Select a product category before publishing"});return}if(["eva-sheets","rubber-sheets","category"].includes(parsed.data.slug)){res.status(400).json({error:"Choose a product slug different from the category URL"});return}if(parsed.data.categoryId&&!await db.category.findUnique({where:{id:parsed.data.categoryId},select:{id:true}})){res.status(400).json({error:"Product category does not exist"});return}const item=await db.product.update({where:{id:String(req.params.id)},data:{...parsed.data,specifications:parsed.data.specifications as Prisma.InputJsonValue|undefined}});audit(req,"UPDATE","PRODUCT",item.id);res.json(item)}));
 app.delete("/api/admin/products/:id",...secured,...access(["PRODUCT_MANAGER"]),asyncRoute(async(req,res)=>{await db.product.delete({where:{id:String(req.params.id)}});audit(req,"DELETE","PRODUCT",String(req.params.id));res.json({success:true})}));
 const imageUpload=multer({storage:multer.memoryStorage(),limits:{fileSize:5*1024*1024,files:6},fileFilter:(_r,file,cb)=>{const types=new Set(["image/jpeg","image/png","image/webp"]);cb(null,types.has(file.mimetype))}});
 app.post("/api/admin/products/:id/images",...secured,...access(["PRODUCT_MANAGER"]),imageUpload.array("images",6),asyncRoute(async(req,res)=>{
@@ -116,6 +116,14 @@ app.get("/api/products/images/:id",asyncRoute(async(req,res)=>{
  if(!image||!image.product.published){res.status(404).json({error:"Image not available"});return}
  res.setHeader("Content-Type",image.mimeType);
  res.setHeader("Cache-Control","public, max-age=86400");
+ res.setHeader("X-Content-Type-Options","nosniff");
+ res.send(Buffer.from(image.content));
+}));
+app.get("/api/admin/products/images/:id",...secured,asyncRoute(async(req,res)=>{
+ const image=await db.productImage.findUnique({where:{id:String(req.params.id)}});
+ if(!image){res.status(404).json({error:"Image not available"});return}
+ res.setHeader("Content-Type",image.mimeType);
+ res.setHeader("Cache-Control","private, no-store");
  res.setHeader("X-Content-Type-Options","nosniff");
  res.send(Buffer.from(image.content));
 }));
@@ -209,4 +217,12 @@ app.get("/api/admin/reports",...secured,asyncRoute(async(_req,res)=>{
 }));
 app.use((err:unknown,_req:Request,res:Response,_next:NextFunction)=>{console.error("API error",err instanceof Error?err.message:"Unknown");if(err instanceof Prisma.PrismaClientKnownRequestError&&err.code==="P2025"){res.status(404).json({error:"Record not found"});return}if(err instanceof Prisma.PrismaClientKnownRequestError&&err.code==="P2002"){res.status(409).json({error:"Duplicate record"});return}res.status(500).json({error:"Internal server error"})});
 async function bootstrap(){if(!process.env.ADMIN_BOOTSTRAP_EMAIL||!process.env.ADMIN_BOOTSTRAP_PASSWORD)return;const count=await db.user.count();if(count>0)return;const password=process.env.ADMIN_BOOTSTRAP_PASSWORD;if(password.length<12)throw new Error("Bootstrap password must have at least 12 characters");const hash=await bcrypt.hash(password,12);await db.user.create({data:{name:"Administrator",email:process.env.ADMIN_BOOTSTRAP_EMAIL.toLowerCase(),passwordHash:hash,role:"SUPER_ADMIN"}});console.log("Initial admin account created; remove bootstrap password from runtime configuration")}
-const port=Number(process.env.PORT||process.env.API_PORT||4000);bootstrap().then(()=>app.listen(port,()=>console.log("EVA API on "+port))).catch(e=>{console.error("Failed to start",e);process.exit(1)});
+async function ensureCatalogueCategories(){
+ const categories=[
+  ["eva-sheets","EVA Sheets"], ["rubber-sheets","Rubber Sheets"],
+  ["eva-co-polymer-sheets","EVA Co-Polymer Sheets"], ["nitrile-rubber-sheets","Nitrile Rubber Sheets"],
+  ["anti-skid-rubber-sheets","Anti-Skid Rubber Sheets"], ["custom-cut-sheets","Custom Cut Sheets"],
+ ];
+ await db.category.createMany({data:categories.map(([slug,name])=>({slug,name})),skipDuplicates:true});
+}
+const port=Number(process.env.PORT||process.env.API_PORT||4000);bootstrap().then(ensureCatalogueCategories).then(()=>app.listen(port,()=>console.log("EVA API on "+port))).catch(e=>{console.error("Failed to start",e);process.exit(1)});
