@@ -26,3 +26,56 @@ body:has(.eva-crm) .ev-top,body:has(.eva-crm) .ev-header,body:has(.eva-crm) .ev-
 
 .eva-settings{display:grid;grid-template-columns:245px 1fr;gap:17px}.eva-settingmenu,.eva-settingmain{background:#fff;border:1px solid #e0e8f5;border-radius:12px;padding:18px;box-shadow:0 4px 12px #102f4c10}.eva-settingmenu{display:flex;flex-direction:column;gap:5px;align-self:start}.eva-settingmenu button{display:flex;align-items:center;gap:12px;padding:14px;border:0;background:transparent;text-align:left;font-size:12px;font-weight:800;border-radius:7px;color:#294363;cursor:pointer}.eva-settingmenu button.active{background:#056af1;color:white}.eva-settingmain>header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.eva-settingmain>header h2{font-size:23px;margin:0 0 6px}.eva-settingmain>header p{font-size:11px;color:#7689a0;margin:0}.eva-settingmain>header button{display:flex;gap:9px;align-items:center;background:#056ff5;color:white;border:0;border-radius:7px;padding:12px 17px;font-size:12px;font-weight:850;cursor:pointer;white-space:nowrap}.eva-settinggrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.eva-settinggrid>section{border:1px solid #e0ebf7;border-radius:11px;padding:18px}.eva-settinggrid h3{display:flex;align-items:center;gap:10px;font-size:15px;margin:0 0 18px}.eva-settinggrid h3 svg{color:#046af1}.eva-settingfields label,.eva-settinggrid>section>label{display:block;font-size:11px;font-weight:800;margin:12px 0}.eva-settingfields input,.eva-settinggrid select{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #cbdceb;border-radius:7px;font-size:12px;background:#fff}.eva-settinggrid>section p{font-size:12px;line-height:1.6;color:#516c87}.eva-settingnote{background:#edf6ff;padding:13px;border-radius:7px;font-size:11px!important}.eva-integrations>div{display:flex;align-items:center;gap:11px;border-bottom:1px solid #e8eff8;padding:14px 0}.eva-integrations>div>svg{color:#086cef;flex:0 0 23px}.eva-integrations>div>span{flex:1}.eva-integrations b{font-size:12px}.eva-integrations small{display:block;font-size:10px;color:#738aa4;line-height:1.5;margin-top:4px}.eva-integrations em{font-style:normal;font-size:10px;white-space:nowrap;padding:7px;border-radius:6px;background:#fff2e1;color:#985700}.eva-integrations em.configured{background:#e2f8ea;color:#078958}.eva-settingstatus{display:flex;align-items:center;gap:10px;padding:12px;font-size:12px;color:#128756}.eva-settingstatus svg{width:20px}
 @media(max-width:990px){.eva-settings{grid-template-columns:1fr}.eva-settingmenu{flex-direction:row;flex-wrap:wrap}.eva-settinggrid{grid-template-columns:1fr}}@media(max-width:600px){.eva-settingmenu button{font-size:10px;padding:10px}.eva-settingmain>header{flex-wrap:wrap}.eva-settingmain{padding:12px}}
+
+body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { display:none; }
+.eva-crm { font-family:Inter,Arial,sans-serif; background:#f4f8fd; }
+.eva-sidebar nav button { align-items:center; padding:11px 12px; }
+.eva-sidebar nav button svg { flex-shrink:0; }
+.eva-main { padding:21px; }
+.eva-pipeline-metrics { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.eva-overview-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.eva-pipeline-metrics article { display:flex; align-items:center; gap:11px; min-width:0; padding:14px 12px; border-radius:11px; background:#e7f2ff; color:#0960d4; }
+.eva-pipeline-metrics article:nth-child(2n) { background:#e7f7f4; color:#048b67; }
+.eva-pipeline-metrics article:nth-child(3n) { background:#f1edff; color:#7448d7; }
+.eva-pipeline-metrics article:nth-child(4n) { background:#fff2e3; color:#a95b08; }
+.eva-pipeline-metrics svg { flex-shrink:0; }
+.eva-pipeline-metrics strong,.eva-pipeline-metrics span { display:block; color:#10243e; }
+.eva-pipeline-metrics strong { font-size:clamp(15px,1.5vw,23px); overflow-wrap:anywhere; }
+.eva-pipeline-metrics span { font-size:12px; margin-top:3px; }
+.eva-pipeline-tools,.eva-pipeline-views { display:flex; flex-wrap:wrap; gap:8px; }
+.eva-pipeline-tools { align-items:center; margin-bottom:17px; }
+.eva-pipeline-tools input { flex:1 1 165px; min-width:0; }
+.eva-pipeline-tools :is(input,select),.eva-pipeline-views button { border:1px solid #d9e6f3; border-radius:7px; background:white; color:#10243e; padding:9px; }
+.eva-pipeline-views button,.eva-pipeline-tools>.eva-primary { display:inline-flex; align-items:center; gap:5px; }
+.eva-pipeline-views button[aria-pressed=true] { color:white; background:#0867ee; border-color:#0867ee; }
+.eva-pipeline .eva-kanban>section { min-width:167px; padding:6px; background:#eaf1f7; }
+.eva-stage-head { background:#d3e5fa; padding:8px; border-radius:8px; margin-bottom:7px; }
+.eva-stage-head h3 { margin:0 0 4px; gap:4px; font-size:12px; }
+.eva-stage-head h3 span { background:#fff9; border-radius:20px; padding:1px 6px; }
+.eva-stage-head strong { font-size:12px; }
+[data-stage="QUOTATION_SENT"] .eva-stage-head { background:#e6dbff; }
+[data-stage="NEGOTIATION"] .eva-stage-head { background:#ffe6c4; }
+[data-stage="WON"] .eva-stage-head { background:#d7f5e1; }
+[data-stage="LOST"] .eva-stage-head { background:#ffdce1; }
+.eva-pipeline .eva-deal { padding:9px; margin-bottom:7px; }
+.eva-pipeline .eva-deal button { overflow-wrap:anywhere; }
+.eva-pipeline .eva-deal p { margin:6px 0; }
+.eva-deal>strong,.eva-stage-empty,.eva-deal-meta { font-size:11px; }
+.eva-deal-meta { display:flex; align-items:center; justify-content:space-between; gap:5px; margin:8px 0; }
+.eva-stage-empty { padding-inline:6px; color:#587187; }
+.eva-overview-grid { display:grid; grid-template-columns:1.15fr 1.15fr .9fr; gap:12px; margin-bottom:16px; }
+.eva-overview-panel { padding:14px; min-width:0; }
+.eva-overview-panel h2 { font-size:17px; margin:0 0 9px; }
+.eva-source-row { display:flex; gap:7px; align-items:center; font-size:12px; }
+.eva-source-row i { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.eva-overview-stage { display:grid; grid-template-columns:1fr auto; gap:3px; font-size:12px; margin-bottom:6px; }
+.eva-overview-stage progress { grid-column:1/-1; width:100%; height:7px; }
+.eva-overview-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.eva-overview-actions button { display:grid; place-items:center; gap:7px; background:#eef5fe; color:#143658; border:0; border-radius:8px; padding:12px 6px; }
+.eva-overview-actions svg { color:#085fe1; }
+@media(max-width:1100px) { .eva-pipeline-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); } .eva-overview-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:680px) { .eva-pipeline-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .eva-overview-grid { grid-template-columns:1fr; } .eva-main { padding:12px; } }
+.eva-record-pagination { display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:10px 14px; font-size:12px; }
+.eva-record-pagination>span:first-child { margin-right:auto; }
+.eva-record-pagination button,.eva-filters select { padding:7px 9px; border:1px solid #d9e6f3; border-radius:6px; background:#fff; color:#153451; }
+.eva-record-pagination button:disabled { opacity:.5; }
