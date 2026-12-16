@@ -47,6 +47,7 @@
 .eva-chat-quote .eva-chat-consent { display:flex; align-items:center; }
 .eva-chat-submit { border:0; border-radius:7px; color:#fff; background:var(--eva-blue); padding:7px 10px; }
 @media (max-width:520px) {
-  .eva-chat-panel { right:8px; width:calc(100vw - 16px); bottom:calc(max(10px,env(safe-area-inset-bottom)) + 56px); max-height:calc(100dvh - 79px); }
+  .eva-chat-panel { right:8px; width:calc(100vw - 16px); bottom:calc(max(10px,env(safe-area-inset-bottom)) + 56px); height:min(540px,calc(100dvh - 79px)); max-height:calc(100dvh - 79px); }
+  .eva-chat-scroll { flex:1; }
   .eva-chat-launch { right:10px; bottom:max(10px,env(safe-area-inset-bottom)); width:48px; height:48px; }
 }
