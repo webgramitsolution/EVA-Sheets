@@ -238,13 +238,25 @@ body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { dis
 .eva-crm :focus-visible { outline: 2px solid #0b62dc; outline-offset: 2px; }
 
 /* One workspace scroll area and one independent navigation scroll area. */
-html:has(.eva-crm), .eva-crm, .eva-crm * {
-  scrollbar-width: thin;
-  scrollbar-color: #9eb4cb transparent;
+.eva-crm, .eva-crm * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.eva-crm :is(.eva-sidebar,.eva-main,.eva-kanban,.eva-tablewrap):is(:hover,:focus-visible) {
+  scrollbar-color: #96aabe transparent;
 }
-html:has(.eva-crm)::-webkit-scrollbar, .eva-crm ::-webkit-scrollbar { width: 6px; height: 6px; }
-html:has(.eva-crm)::-webkit-scrollbar-thumb, .eva-crm ::-webkit-scrollbar-thumb { background: #9eb4cb; border-radius: 12px; }
-html:has(.eva-crm)::-webkit-scrollbar-button, .eva-crm ::-webkit-scrollbar-button { display: none; }
+.eva-crm :is(.eva-sidebar,.eva-main) { scroll-behavior: smooth; }
+@supports selector(::-webkit-scrollbar) {
+  .eva-crm, .eva-crm * { scrollbar-width: auto; scrollbar-color: auto; }
+  .eva-crm ::-webkit-scrollbar { width: 4px; height: 4px; }
+  .eva-crm ::-webkit-scrollbar-thumb { background: transparent; border-radius: 10px; }
+  .eva-crm :is(.eva-sidebar,.eva-main,.eva-kanban,.eva-tablewrap):is(:hover,:focus-visible)::-webkit-scrollbar-thumb { background: #96aabe; }
+  .eva-crm ::-webkit-scrollbar-thumb:active { background: #657d96; }
+  .eva-crm ::-webkit-scrollbar-button { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eva-crm :is(.eva-sidebar,.eva-main) { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  .eva-crm, .eva-crm * { scrollbar-width: auto; scrollbar-color: auto; }
+}
 @media (min-width: 801px) {
   .eva-crm { height: 100dvh; min-height: 0; overflow: hidden; }
   .eva-main { min-height: 0; overflow: auto; }

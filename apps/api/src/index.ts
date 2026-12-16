@@ -12,6 +12,7 @@ import {randomBytes} from "node:crypto";
 import nodemailer from "nodemailer";
 import PDFDocument from "pdfkit";
 import multer from "multer";
+import { inquiryConfirmation } from "./inquiry-confirmation.js";
 
 const app=express(),db=new PrismaClient(),origin=process.env.WEB_ORIGIN||"http://localhost:3000";
 app.use(helmet());app.use(cors({origin,credentials:true}));app.use(express.json({limit:"100kb"}));app.use(cookieParser());
@@ -46,11 +47,25 @@ const rfqLimit=rateLimit({windowMs:15*60*1000,limit:10,standardHeaders:"draft-7"
 app.post("/api/rfq",rfqLimit,asyncRoute(async(req,res)=>{const parsed=rfqSchema.safeParse(req.body);if(!parsed.success){res.status(400).json({error:"Please check required fields.",details:parsed.error.flatten()});return}
 const reference=stamp("RFQ");const leadReference=stamp("LEAD");
 const saved=await db.$transaction(async(tx)=>{const rfq=await tx.rFQ.create({data:{...parsed.data,reference}});await tx.lead.create({data:{reference:leadReference,company:rfq.company,name:rfq.name,email:rfq.email,phone:rfq.phone,product:rfq.product,quantity:rfq.quantity,rfqId:rfq.id,source:"WEBSITE",events:{create:{type:"RFQ_CREATED",detail:"RFQ "+reference+" submitted"}}}});return rfq});
-res.status(201).json({reference:saved.reference,status:saved.status});
-void sendEmail({recipient:process.env.INQUIRY_NOTIFICATION_EMAIL||"info@webgramitsolution.com",replyTo:saved.email,subject:"New B2B inquiry "+reference,text:[reference,saved.company,saved.name,saved.email,saved.phone,saved.product,saved.quantity].join("\n")}).catch(e=>console.error("SMTP notification failed",e instanceof Error?e.message:"Unknown error"));
+const confirmationEmail = await sendInquiryEmails(saved, false);
+ res.status(201).json({reference:saved.reference,status:saved.status,confirmationEmail});
 }));
-async function sendEmail(m:{recipient:string;subject:string;text:string;replyTo?:string;pdf?:Buffer}){const log=await db.emailLog.create({data:{recipient:m.recipient,subject:m.subject,status:"PENDING"}});if(!process.env.SMTP_HOST||!process.env.SMTP_PASS||!process.env.SMTP_USER){await db.emailLog.update({where:{id:log.id},data:{status:"NOT_CONFIGURED"}});return false}
-try{const transporter=nodemailer.createTransport({host:process.env.SMTP_HOST,port:Number(process.env.SMTP_PORT||465),secure:process.env.SMTP_SECURE!=="false",auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}});await transporter.sendMail({from:process.env.SMTP_FROM_EMAIL||process.env.SMTP_USER,to:m.recipient,replyTo:m.replyTo,subject:m.subject,text:m.text,attachments:m.pdf?[{filename:"quotation.pdf",content:m.pdf}]:[]});await db.emailLog.update({where:{id:log.id},data:{status:"SENT"}});return true}catch(err){await db.emailLog.update({where:{id:log.id},data:{status:"FAILED",error:String(err).slice(0,300)}});throw err}}
+async function sendEmail(m:{recipient:string;subject:string;text:string;html?:string;replyTo?:string;pdf?:Buffer}){const log=await db.emailLog.create({data:{recipient:m.recipient,subject:m.subject,status:"PENDING"}});if(!process.env.SMTP_HOST||!process.env.SMTP_PASS||!process.env.SMTP_USER){await db.emailLog.update({where:{id:log.id},data:{status:"NOT_CONFIGURED"}});return false}
+try{const transporter=nodemailer.createTransport({host:process.env.SMTP_HOST,port:Number(process.env.SMTP_PORT||465),secure:process.env.SMTP_SECURE!=="false",connectionTimeout:7000,greetingTimeout:7000,socketTimeout:10000,auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}});await transporter.sendMail({from:process.env.SMTP_FROM_EMAIL||process.env.SMTP_USER,to:m.recipient,replyTo:m.replyTo,subject:m.subject,text:m.text,html:m.html,attachments:m.pdf?[{filename:"quotation.pdf",content:m.pdf}]:[]});await db.emailLog.update({where:{id:log.id},data:{status:"SENT"}});return true}catch(err){await db.emailLog.update({where:{id:log.id},data:{status:"FAILED",error:String(err).slice(0,300)}});throw err}}
+
+async function sendInquiryEmails(inquiry:{reference:string;company:string;name:string;email:string;phone:string;product:string;quantity:string}, hasAttachment:boolean) {
+ const inbox=process.env.INQUIRY_NOTIFICATION_EMAIL||"info@webgramitsolution.com";
+ const details=[inquiry.reference,inquiry.company,inquiry.name,inquiry.email,inquiry.phone,inquiry.product,inquiry.quantity];
+ if(hasAttachment)details.push("Attachment uploaded in CRM");
+ const [confirmation, notification]=await Promise.allSettled([
+  sendEmail({recipient:inquiry.email,replyTo:inbox,...inquiryConfirmation(inquiry)}),
+  sendEmail({recipient:inbox,replyTo:inquiry.email,subject:"New B2B inquiry "+inquiry.reference,text:details.join("\n")}),
+ ]);
+ if(confirmation.status==="rejected")console.error("Inquiry confirmation failed",inquiry.reference);
+ if(notification.status==="rejected")console.error("Inquiry notification failed",inquiry.reference);
+ return confirmation.status==="fulfilled"&&confirmation.value ? "sent" : "unavailable";
+}
+
 // RFQ attachments are stored privately in MySQL; public responses never expose their content.
 const uploads=multer({storage:multer.memoryStorage(),limits:{fileSize:10*1024*1024,files:1},fileFilter:(_request,file,cb)=>{
  const ext=(file.originalname.split(".").pop()||"").toLowerCase();
@@ -68,8 +83,8 @@ app.post("/api/rfq-with-file",rfqLimit,uploads.single("file"),asyncRoute(async(r
   await tx.lead.create({data:{reference:stamp("LEAD"),company:rfq.company,name:rfq.name,email:rfq.email,phone:rfq.phone,product:rfq.product,quantity:rfq.quantity,rfqId:rfq.id,source:"WEBSITE",events:{create:{type:"RFQ_CREATED",detail:"RFQ "+reference+" submitted with attachment"}}}});
   return rfq;
  });
- res.status(201).json({reference:saved.reference,status:saved.status});
- void sendEmail({recipient:process.env.INQUIRY_NOTIFICATION_EMAIL||"info@webgramitsolution.com",replyTo:saved.email,subject:"RFQ enquiry "+reference,text:[reference,saved.company,saved.name,saved.email,saved.phone,saved.product,saved.quantity,"Attachment uploaded in CRM"].join("\n")}).catch(e=>console.error("RFQ email failed",e instanceof Error?e.message:"unknown"));
+ const confirmationEmail = await sendInquiryEmails(saved, true);
+ res.status(201).json({reference:saved.reference,status:saved.status,confirmationEmail});
 }));
 app.get("/api/admin/rfq/:id/attachments",...secured,asyncRoute(async(req,res)=>{
  res.json(await db.rFQAttachment.findMany({where:{rfqId:String(req.params.id)},select:{id:true,filename:true,mimeType:true,byteSize:true,createdAt:true}}))
