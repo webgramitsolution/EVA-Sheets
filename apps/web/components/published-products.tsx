@@ -1,9 +1,9 @@
 import { ProductCatalogue, type ViewProduct } from "./product-catalogue";
 import { findCategory } from "../lib/product-categories";
 
-type PublishedProduct = Omit<ViewProduct, "category"> & { category?: {slug:string} | null };
+export type PublishedProduct = Omit<ViewProduct, "category"> & { category?: {slug:string} | null; specifications?:Record<string,unknown> };
 
-export async function PublishedProducts({ category, title, showEmpty = false }: {category?:string;title?:string;showEmpty?:boolean}) {
+export async function loadPublishedProducts(category?:string):Promise<PublishedProduct[] | null> {
   const base = process.env.API_INTERNAL_URL || process.env.NEXT_PUBLIC_API_URL || "https://api-evasheet.webgramitsolution.com";
   const query = category ? "?category=" + encodeURIComponent(category) : "";
   let products: PublishedProduct[];
@@ -12,12 +12,16 @@ export async function PublishedProducts({ category, title, showEmpty = false }: 
     if (!response.ok) throw new Error("Catalogue unavailable");
     products = await response.json();
   } catch {
-    return showEmpty ? <p className="ev-container ev-pad">The product catalogue is temporarily unavailable. Please try again shortly.</p> : null;
+    return null;
   }
 
-  const items: ViewProduct[] = products
-    .filter(product => !category || product.category?.slug === category)
-    .map(product => {
+  return products.filter(product => !category || product.category?.slug === category);
+}
+
+export async function PublishedProducts({ category, title, showEmpty = false }: {category?:string;title?:string;showEmpty?:boolean}) {
+  const products = await loadPublishedProducts(category);
+  if (!products) return showEmpty ? <p className="ev-container ev-pad">The product catalogue is temporarily unavailable. Please try again shortly.</p> : null;
+  const items: ViewProduct[] = products.map(product => {
       const slug = product.category?.slug || "";
       return {
         ...product,
