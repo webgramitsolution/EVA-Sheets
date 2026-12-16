@@ -2,10 +2,71 @@
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {ArrowUpRight,ChevronDown,Mail,Phone,MapPin,Menu,X,MessageCircle,Linkedin,Youtube,Instagram} from "lucide-react";
-import {useState} from "react";
+import {useEffect,useRef,useState} from "react";
 const links:[string,string][]=[["Home","/"],["About Us","/about"],["Products","/products"],["Industries","/industries"],["Quality","/quality"],["Resources","/resources"],["Contact Us","/contact"]];
 export function Brand(){return <Link className="ev-brand" href="/" aria-label="EVA Rubber Sheet Solutions homepage"><span className="ev-brandicon"><i/><i/></span><span className="ev-brandwords">EVA Rubber<small>SHEET SOLUTIONS</small></span></Link>}
-export function Header(){const [open,setOpen]=useState(false),path=usePathname();return <><div className="ev-top"><div className="ev-container ev-toprow"><span>Industrial EVA & Rubber Sheet Solutions · B2B Supply Enquiries</span><div><a href="mailto:info@webgramitsolution.com"><Mail size={14}/> info@webgramitsolution.com</a><span className="ev-social" aria-label="Social links pending verification"><Linkedin size={15}/><Youtube size={15}/><Instagram size={15}/></span></div></div></div>
-<header className="ev-header"><div className="ev-container ev-headerrow"><Brand/><nav className={open?"ev-nav open":"ev-nav"} aria-label="Main navigation">{links.map(([label,href])=><div className="ev-navitem" key={href}><Link className={path===href||href!=="/"&&path?.startsWith(href+"/")?"selected":""} href={href} onClick={()=>setOpen(false)}>{label}{label==="Products"&&<ChevronDown size={12}/>}</Link>{label==="Products"&&<div className="ev-dropdown"><Link href="/products" onClick={()=>setOpen(false)}>All Products</Link><Link href="/products/eva-sheets" onClick={()=>setOpen(false)}>EVA Sheets</Link><Link href="/products/rubber-sheets" onClick={()=>setOpen(false)}>Rubber Sheets</Link></div>}</div>)}</nav><Link href="/request-quote" className="ev-button ev-btnblue ev-headercta">Request a Quote <ArrowUpRight size={15}/></Link><button className="ev-mobilemenu" aria-label="Toggle menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header>
-</>}
+const productLinks = [
+  ["All Products", "/products"],
+  ["EVA Sheets", "/products/eva-sheets"],
+  ["Rubber Sheets", "/products/rubber-sheets"],
+];
+
+export function Header() {
+  const path = usePathname();
+  const drawer = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const selected = (href: string) => path === href || (href !== "/" && path?.startsWith(href + "/"));
+  const closeMenu = () => drawer.current?.close();
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 801px)");
+    const closeOnDesktop = () => { if (desktop.matches) drawer.current?.close(); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  return <>
+    <div className="ev-top"><div className="ev-container ev-toprow"><span>Industrial EVA &amp; Rubber Sheet Solutions · B2B Supply Enquiries</span><div><a href="mailto:info@webgramitsolution.com"><Mail size={14}/> info@webgramitsolution.com</a><span className="ev-social" aria-label="Social links pending verification"><Linkedin size={15}/><Youtube size={15}/><Instagram size={15}/></span></div></div></div>
+    <header className="ev-header">
+      <div className="ev-container ev-headerrow">
+        <Brand/>
+        <nav className="ev-nav" aria-label="Main navigation">
+          {links.map(([label,href])=><div className="ev-navitem" key={href}>
+            <Link className={selected(href)?"selected":""} href={href}>{label}{label==="Products"&&<ChevronDown size={12}/>}</Link>
+            {label==="Products"&&<div className="ev-dropdown">{productLinks.map(([name,url])=><Link key={url} href={url}>{name}</Link>)}</div>}
+          </div>)}
+        </nav>
+        <Link href="/request-quote" className="ev-button ev-btnblue ev-headercta">Request a Quote <ArrowUpRight size={15}/></Link>
+        <button ref={trigger} type="button" className="ev-mobilemenu" aria-label="Open navigation menu" aria-controls="ev-mobile-navigation" aria-expanded={open} onClick={()=>{
+          drawer.current?.showModal();
+          setOpen(true);
+        }}><Menu size={23} aria-hidden="true"/></button>
+      </div>
+      <dialog ref={drawer} id="ev-mobile-navigation" className="ev-mobile-drawer" aria-label="Site menu"
+        onClose={()=>{setOpen(false);if(!window.matchMedia("(min-width: 801px)").matches)trigger.current?.focus()}}
+        onClick={event=>{if(event.target===event.currentTarget){
+          const box=event.currentTarget.getBoundingClientRect();
+          if(event.clientX>box.right||event.clientX<box.left||event.clientY>box.bottom||event.clientY<box.top)closeMenu();
+        }}}>
+        <div className="ev-mobile-drawer-inner">
+          <div className="ev-mobile-drawer-head"><div onClick={closeMenu}><Brand/></div>
+            <button type="button" className="ev-mobile-close" aria-label="Close navigation menu" onClick={closeMenu}><X size={21} aria-hidden="true"/></button>
+          </div>
+          <nav className="ev-mobile-links" aria-label="Mobile navigation">
+            {links.map(([label,href])=>label==="Products"?
+              <details key={href} className="ev-mobile-products">
+                <summary className={selected(href)?"selected":""}>{label}<ChevronDown size={17} aria-hidden="true"/></summary>
+                <div className="ev-mobile-dropdown">
+                  {productLinks.map(([name,url])=><Link key={url} href={url} aria-current={path===url?"page":undefined} onClick={closeMenu}>{name}</Link>)}
+                </div>
+              </details>:
+              <Link key={href} href={href} aria-current={path===href?"page":undefined} className={selected(href)?"selected":""} onClick={closeMenu}>{label}</Link>)}
+          </nav>
+          <Link href="/request-quote" className="ev-button ev-btnblue ev-mobile-quote" onClick={closeMenu}>Request a Quote <ArrowUpRight size={16}/></Link>
+        </div>
+      </dialog>
+    </header>
+  </>;
+}
 export function Footer(){return <footer className="ev-footer"><div className="ev-container"><div className="ev-footergrid"><div className="ev-footerintro"><Brand/><p>Industrial EVA and rubber sheet materials for manufacturers and bulk buyers. Product details and capabilities are confirmed during quotation.</p><div className="ev-foot-social"><Linkedin/><Youtube/><Instagram/></div></div><div><h4>Quick Links</h4>{links.map(([name,href])=><Link key={href} href={href}>{name}</Link>)}</div><div><h4>Our Products</h4>{["EVA Sheets","Rubber Sheets","Anti-Skid Sheets","Custom Cut Sheets"].map((x,i)=><Link href={i===0?"/products/eva-sheets":i===1?"/products/rubber-sheets":"/products"} key={x}>{x}</Link>)}</div><div><h4>Contact Us</h4><p><Mail size={15}/> info@webgramitsolution.com</p><p><MapPin size={15}/> India · Client location pending</p><Link href="/contact" className="ev-outline-green"><MessageCircle size={17}/> Send an Inquiry</Link></div><div><h4>Request a Quote</h4><p>Share product specifications for a tailored B2B quotation.</p><Link href="/request-quote" className="ev-button ev-btnwhite">Request a Quote <ArrowUpRight size={16}/></Link></div></div><div className="ev-copyright"><span>© {new Date().getFullYear()} EVA Rubber Sheet Solutions. Client information pending verification.</span><span><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms">Terms & Conditions</Link><Link href="/sitemap.xml">Sitemap</Link></span></div></div></footer>}
