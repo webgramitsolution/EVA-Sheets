@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {ArrowUpRight,ChevronDown,Mail,Phone,MapPin,Menu,X,MessageCircle,Linkedin,Youtube,Instagram} from "lucide-react";
+import {ArrowRight,ArrowUpRight,ChevronDown,ChevronRight,Factory,FileText,House,Layers,Mail,Phone,MapPin,Menu,ShieldCheck,UsersRound,X,MessageCircle,Linkedin,Youtube,Instagram} from "lucide-react";
 import {useEffect,useRef,useState} from "react";
 import { companyPhone, companyPhoneHref, companyEmail, companyEmailHref, whatsappInquiry } from "../lib/company-contact";
 const links:[string,string][]=[["Home","/"],["About Us","/about"],["Products","/products"],["Industries","/industries"],["Quality","/quality"],["Resources","/resources"],["Contact Us","/contact"]];
@@ -11,6 +11,8 @@ const productLinks = [
   ["EVA Sheets", "/products/eva-sheets"],
   ["Rubber Sheets", "/products/rubber-sheets"],
 ];
+
+const mobileIcons = [House, UsersRound, Layers, Factory, ShieldCheck, FileText, Phone];
 
 export function Header() {
   const path = usePathname();
@@ -51,25 +53,39 @@ export function Header() {
           if(event.clientX>box.right||event.clientX<box.left||event.clientY>box.bottom||event.clientY<box.top)closeMenu();
         }}}>
         <div className="ev-mobile-drawer-inner">
-          <div className="ev-mobile-drawer-head"><div onClick={closeMenu}><Brand/></div>
-            <button type="button" className="ev-mobile-close" aria-label="Close navigation menu" onClick={closeMenu}><X size={21} aria-hidden="true"/></button>
+          <div className="ev-mobile-drawer-hero">
+            <div className="ev-mobile-drawer-head">
+              <div onClick={closeMenu}><Brand/></div>
+              <button type="button" className="ev-mobile-close" aria-label="Close navigation menu" onClick={closeMenu}><X size={22} aria-hidden="true"/></button>
+            </div>
+            <p>EVA &amp; Rubber Sheet Solutions</p>
           </div>
-          <nav className="ev-mobile-links" aria-label="Mobile navigation">
-            {links.map(([label,href])=>label==="Products"?
-              <details key={href} className="ev-mobile-products">
-                <summary className={selected(href)?"selected":""}>{label}<ChevronDown size={17} aria-hidden="true"/></summary>
-                <div className="ev-mobile-dropdown">
-                  {productLinks.map(([name,url])=><Link key={url} href={url} aria-current={path===url?"page":undefined} onClick={closeMenu}>{name}</Link>)}
-                </div>
-              </details>:
-              <Link key={href} href={href} aria-current={path===href?"page":undefined} className={selected(href)?"selected":""} onClick={closeMenu}>{label}</Link>)}
-          </nav>
-          <Link href="/request-quote" className="ev-button ev-btnblue ev-mobile-quote" onClick={closeMenu}>Request a Quote <ArrowUpRight size={16}/></Link>
-          <a className="ev-button ev-whatsapp ev-drawer-whatsapp" href={whatsappInquiry("Hello EVA Rubber Sheet Solutions, I would like to enquire about EVA or rubber sheets.")} target="_blank" rel="noopener noreferrer" onClick={closeMenu}><MessageCircle size={17} aria-hidden="true"/> WhatsApp Inquiry</a>
-          <address className="ev-drawer-contact">
-            <a href={companyPhoneHref}><Phone size={17} aria-hidden="true"/>{companyPhone}</a>
-            <a href={companyEmailHref}><Mail size={17} aria-hidden="true"/>{companyEmail}</a>
-          </address>
+          <div className="ev-mobile-drawer-panel">
+            <nav className="ev-mobile-links" aria-label="Mobile navigation">
+              {links.map(([label,href],index)=>{
+                const Icon=mobileIcons[index];
+                const text=<><Icon size={22} aria-hidden="true"/><span>{label}</span></>;
+                const active=selected(href)?"selected":"";
+                return label==="Products"?
+                  <details key={href} className="ev-mobile-products">
+                    <summary className={active}>{text}<ChevronDown size={18} aria-hidden="true"/></summary>
+                    <div className="ev-mobile-dropdown">
+                      {productLinks.map(([name,url])=><Link key={url} href={url} aria-current={path===url?"page":undefined} onClick={closeMenu}>{name}<ChevronRight size={15} aria-hidden="true"/></Link>)}
+                    </div>
+                  </details>:
+                  <Link key={href} href={href} aria-current={path===href?"page":undefined} className={active} onClick={closeMenu}>{text}<ChevronRight size={18} aria-hidden="true"/></Link>;
+              })}
+            </nav>
+            <div className="ev-mobile-drawer-actions">
+              <Link href="/request-quote" className="ev-button ev-btnblue ev-mobile-quote" onClick={closeMenu}><FileText size={21} aria-hidden="true"/><span>Request a Quote</span><ArrowRight size={19} aria-hidden="true"/></Link>
+              <a className="ev-button ev-whatsapp ev-drawer-whatsapp" href={whatsappInquiry("Hello EVA Rubber Sheet Solutions, I would like to enquire about EVA or rubber sheets.")} target="_blank" rel="noopener noreferrer" onClick={closeMenu}><MessageCircle size={21} aria-hidden="true"/><span>WhatsApp Inquiry</span><ArrowRight size={19} aria-hidden="true"/></a>
+            </div>
+            <address className="ev-drawer-contact">
+              <a href={companyPhoneHref}><Phone size={18} aria-hidden="true"/><span>{companyPhone}</span></a>
+              <a href={companyEmailHref}><Mail size={18} aria-hidden="true"/><span>{companyEmail}</span></a>
+            </address>
+            <div className="ev-mobile-drawer-wave" aria-hidden="true"/>
+          </div>
         </div>
       </dialog>
     </header>
