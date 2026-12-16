@@ -3,6 +3,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {ArrowUpRight,ChevronDown,Mail,Phone,MapPin,Menu,X,MessageCircle,Linkedin,Youtube,Instagram} from "lucide-react";
 import {useEffect,useRef,useState} from "react";
+import { companyPhone, companyPhoneHref, companyEmail, companyEmailHref, whatsappInquiry } from "../lib/company-contact";
 const links:[string,string][]=[["Home","/"],["About Us","/about"],["Products","/products"],["Industries","/industries"],["Quality","/quality"],["Resources","/resources"],["Contact Us","/contact"]];
 export function Brand(){return <Link className="ev-brand" href="/" aria-label="EVA Rubber Sheet Solutions homepage"><span className="ev-brandicon"><i/><i/></span><span className="ev-brandwords">EVA Rubber<small>SHEET SOLUTIONS</small></span></Link>}
 const productLinks = [
@@ -64,6 +65,11 @@ export function Header() {
               <Link key={href} href={href} aria-current={path===href?"page":undefined} className={selected(href)?"selected":""} onClick={closeMenu}>{label}</Link>)}
           </nav>
           <Link href="/request-quote" className="ev-button ev-btnblue ev-mobile-quote" onClick={closeMenu}>Request a Quote <ArrowUpRight size={16}/></Link>
+          <a className="ev-button ev-whatsapp ev-drawer-whatsapp" href={whatsappInquiry("Hello EVA Rubber Sheet Solutions, I would like to enquire about EVA or rubber sheets.")} target="_blank" rel="noopener noreferrer" onClick={closeMenu}><MessageCircle size={17} aria-hidden="true"/> WhatsApp Inquiry</a>
+          <address className="ev-drawer-contact">
+            <a href={companyPhoneHref}><Phone size={17} aria-hidden="true"/>{companyPhone}</a>
+            <a href={companyEmailHref}><Mail size={17} aria-hidden="true"/>{companyEmail}</a>
+          </address>
         </div>
       </dialog>
     </header>
@@ -84,7 +90,7 @@ export function Footer() {
       ["Anti-Skid Sheets","/products/category/anti-skid-rubber-sheets"],
       ["Custom Cut Sheets","/products/category/custom-cut-sheets"],
     ].map(([name,href])=><Link href={href} key={href}>{name}</Link>)},
-    {title:"Contact Us",content:<><p><Mail size={15}/> info@webgramitsolution.com</p><p><MapPin size={15}/> India · Client location pending</p><Link href="/contact" className="ev-outline-green"><MessageCircle size={17}/> Send an Inquiry</Link></>},
+    {title:"Contact Us",content:<><p><Phone size={15}/> <a href={companyPhoneHref}>{companyPhone}</a></p><p><Mail size={15}/> <a href={companyEmailHref}>{companyEmail}</a></p><p><MapPin size={15}/> India · Client location pending</p><Link href="/contact" className="ev-outline-green"><MessageCircle size={17}/> Send an Inquiry</Link></>},
     {title:"Request a Quote",content:<><p>Share product specifications for a tailored B2B quotation.</p><Link href="/request-quote" className="ev-button ev-btnwhite">Request a Quote <ArrowUpRight size={16}/></Link></>},
   ];
 

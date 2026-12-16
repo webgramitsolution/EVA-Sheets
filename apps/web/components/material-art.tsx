@@ -1,4 +1,5 @@
 export type ArtVariant =
+  | "industries-hero" | "industries-automotive"
   | "catalog-anti-skid" | "catalog-co-polymer" | "catalog-nitrile" | "catalog-custom-cut"
   | "range-hero" | "about-cutting" | "about-warehouse" | "range-nitrile" | "eva-diamond"
   | "resources-hero"
@@ -10,6 +11,8 @@ export type ArtVariant =
   | "quality-reference" | "reference-panels" | "pellets" | "inspection" | "dispatch" | "compression" | "thickness-gauge" | "hardness" | "car-floor" | "eva-high-density" | "eva-blue-roll" | "eva-soft" | "eva-white";
 
 const images: Record<ArtVariant, [file: string, alt: string]> = {
+  "industries-hero": ["industries-hero", "Automotive seat with blue stitching in a vehicle assembly facility"],
+  "industries-automotive": ["industries-automotive", "Black leather seating inside a vehicle"],
   "catalog-anti-skid": ["catalog-anti-skid", "Illustration of studded anti-skid rubber sheeting"],
   "catalog-co-polymer": ["catalog-co-polymer", "Illustration of stacked EVA co-polymer sheets"],
   "catalog-nitrile": ["catalog-nitrile", "Illustration of rolled nitrile rubber sheeting"],

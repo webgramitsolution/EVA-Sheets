@@ -636,3 +636,54 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-mobile-footer-content p svg { vertical-align:middle; margin-right:4px; }
   .ev-mobile-footer + .ev-copyright { border-top:0; margin-top:10px; }
 }
+
+.ev-navitem > a, .ev-navitem > a:is(:hover,:active,:focus-visible,.selected) {
+  border-bottom-color: transparent;
+  text-decoration: none;
+}
+.ev-navitem > a:focus-visible { outline: 2px solid #0760ce; outline-offset: 2px; }
+.ev-button.ev-whatsapp { background: #08754b; color: #fff; border: 1px solid #08754b; }
+.ev-button.ev-whatsapp:hover { background: #065e3c; }
+.ev-detailactions { flex-wrap: wrap; }
+.ev-industries-reference .ev-pagehero .ev-heroart {
+  width: 76%;
+  object-position: right center;
+  mask-image: linear-gradient(90deg,transparent,#000 36%);
+}
+@media (max-width: 800px) {
+  .ev-header .ev-mobilemenu { background: transparent; border-color: transparent; box-shadow: none; }
+  .ev-mobile-drawer .ev-drawer-whatsapp { display: flex; width: 100%; justify-content: center; margin-top: 8px; }
+  .ev-drawer-contact { display: grid; gap: 2px; margin-top: 14px; border-top: 1px solid #e1eaf3; padding-top: 7px; font-style: normal; }
+  .ev-drawer-contact a { display: flex; min-height: 39px; align-items: center; gap: 9px; font-size: 13px; overflow-wrap: anywhere; }
+  .ev-drawer-contact svg { flex: none; color: #0760ce; }
+}
+@media (max-width: 760px) {
+  .ev-site .ev-pagehero, .ev-site .ev-pagehero.is-small { min-height: 0; }
+  .ev-site .ev-pagehero > .ev-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding-block: 0 24px;
+  }
+  .ev-site .ev-pagehero .ev-heroart, .ev-industries-reference .ev-pagehero .ev-heroart {
+    position: static;
+    order: -1;
+    display: block;
+    width: calc(100% + 2 * var(--ev-page-gutter));
+    max-width: none;
+    height: clamp(155px, 47vw, 248px);
+    margin: 0 calc(-1 * var(--ev-page-gutter)) 18px;
+    object-fit: cover;
+    object-position: center;
+    mask-image: none;
+    opacity: 1;
+  }
+  .ev-industries-reference .ev-pagehero .ev-heroart { object-position: 77% center; }
+  .ev-site .ev-premiumhero, .ev-site .ev-premiumheroinner { min-height: 0; }
+  .ev-site .ev-premiumproduct { height: clamp(165px, 52vw, 270px); }
+  .ev-site .ev-premiumcopy { width: 100%; max-width: none; padding-top: 20px; }
+  .ev-site .ev-detailactions > .ev-button { justify-content: center; flex: 1 1 155px; }
+}
+
+.ev-footergrid p > a:not(.ev-button):not(.ev-brand):not(.ev-outline-green) { display:inline; margin:0; }
