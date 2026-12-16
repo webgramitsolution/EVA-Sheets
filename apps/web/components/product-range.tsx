@@ -37,7 +37,7 @@ export function ProductRange({ rubberOnly = false }: { rubberOnly?: boolean }) {
       <div className="ev-cataloghead"><div><h2>{rubberOnly ? "Rubber Sheet Products" : "Our Products"}</h2><p>{rubberOnly ? "Explore smooth, textured and custom-cut rubber sheet options for industrial use." : "Explore EVA and rubber sheet materials for industrial, commercial and specialized applications."}</p></div>
         <label><Search size={17}/><input aria-label="Search products" placeholder="Search products…" value={query} onChange={event => setQuery(event.target.value)} /></label>
       </div>
-      <div className="ev-catalogcards">
+      <div className={rubberOnly ? "ev-catalogcards ev-rubber-product-grid" : "ev-catalogcards"}>
         {matches.map(item => <article key={item.title}>
           <Link href={rubberOnly ? item.detailHref ?? item.href : item.href} aria-label={item.title} className="ev-catalogimage"><MaterialArt variant={item.art}/></Link>
           <div><h3>{item.title}</h3><p>{item.description}</p><div className="ev-catalogactions"><Link href={rubberOnly ? item.detailHref ?? item.href : item.href}>

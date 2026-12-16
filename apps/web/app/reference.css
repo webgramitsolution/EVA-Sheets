@@ -408,3 +408,9 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   }
   .ev-premiumproduct .visual-art { object-position: center; }
 }
+
+@media (min-width: 951px) {
+  .ev-catalogcards.ev-rubber-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
