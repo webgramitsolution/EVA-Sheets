@@ -804,7 +804,7 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
 }
 
 @media (max-width: 800px) {
-  .ev-mobile-drawer[open] { width: min(calc(100vw - 18px), 410px); }
+  .ev-mobile-drawer[open] { width: min(82vw, 330px); }
   .ev-mobile-drawer-inner { display: flex; flex-direction: column; min-height: 100%; padding: 0; }
   .ev-mobile-drawer-hero {
     min-height: clamp(166px, 48vw, 218px);
