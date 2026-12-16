@@ -37,7 +37,7 @@ export default function Resources() {
 
   return (
     <main className="ev-site ev-resources-reference">
-      <PageHero eyebrow="RESOURCES" title="Knowledge & Insights for Better Material" accent="Solutions"
+      <PageHero eyebrow="RESOURCES" title={<><span className="ev-resource-title-line">Knowledge &amp; Insights</span>{" "}<span className="ev-resource-title-line">for Better Material</span></>} accent="Solutions"
         description="Explore technical documents, product catalogues, industry guides and the latest updates." art="resources-hero" />
       <div className="ev-container ev-resources-shortcuts" aria-label="Featured resource categories">
         {categories.map(item => "short" in item && (

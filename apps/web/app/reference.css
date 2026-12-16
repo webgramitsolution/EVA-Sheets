@@ -716,3 +716,15 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
 }
 
 .ev-footergrid p > a:not(.ev-button):not(.ev-brand):not(.ev-outline-green) { display:inline; margin:0; }
+
+.ev-resources-reference .ev-hero-copy h1 .ev-resource-title-line {
+  display: inline;
+  color: inherit;
+}
+@media (min-width: 801px) {
+  .ev-resources-reference .ev-hero-copy { max-width: 520px; }
+  .ev-resources-reference .ev-hero-copy h1 .ev-resource-title-line {
+    display: block;
+    white-space: nowrap;
+  }
+}
