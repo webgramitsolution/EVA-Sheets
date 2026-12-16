@@ -25,7 +25,7 @@ export function EvaSheetCatalogue({items,title,category,unavailable=false,fourAc
   if(sort==="az")shown.sort((a,b)=>a.title.localeCompare(b.title));
   if(sort==="za")shown.sort((a,b)=>b.title.localeCompare(a.title));
   return <section className="ev-container ev-catalogwrap ev-pad ev-eva-catalogue">
-    <StickySidebar label={category+" product filters"}><div className="ev-filterpanel">
+    <StickySidebar mobileLabel="Filters" label={category+" product filters"}><div className="ev-filterpanel">
       <div className="ev-filterhead"><Filter size={20}/> Filter Products</div>
       {([{title:"Thickness (mm)",ranges:thicknesses,values:thickness,change:setThickness},{title:"Density (kg/m³)",ranges:densities,values:density,change:setDensity}]).map(group=>
         <fieldset className="ev-eva-facet" key={group.title}><legend>{group.title}</legend>{group.ranges.map((range,i)=>

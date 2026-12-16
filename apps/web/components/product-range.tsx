@@ -14,7 +14,7 @@ export function ProductRange({ rubberOnly = false }: { rubberOnly?: boolean }) {
   const available = rubberOnly ? [1,2,4,5].map(i => categories[i]) : categories;
   const matches = available.filter(item => (item.title + " " + item.description).toLowerCase().includes(query.trim().toLowerCase()));
   return <section className="ev-container ev-catalogwrap ev-pad ev-range">
-    <StickySidebar label="Product categories">
+    <StickySidebar mobileLabel="Product Categories" label="Product categories">
       <nav className="ev-filterpanel" aria-label="Product categories">
         <div className="ev-filterhead"><Layers size={22} /> Product Categories</div>
         <button type="button" className="active" onClick={() => setQuery("")}><Layers size={17}/>{rubberOnly ? "All Rubber Sheets" : "All Products"}<ChevronRight size={16}/></button>

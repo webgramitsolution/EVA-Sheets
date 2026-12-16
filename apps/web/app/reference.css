@@ -503,3 +503,44 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
 
 @keyframes ev-drawer-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .ev-mobile-drawer[open] { animation: none; } }
+
+.ev-mobile-filter-toggle { display: none; }
+.ev-mobile-filter-content { display: contents; }
+@media (max-width: 800px) {
+  .ev-catalogwrap:has(> .ev-mobile-filter) { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .ev-catalogwrap > .ev-mobile-filter { position: static; display: block; min-width: 0; }
+  .ev-mobile-filter-toggle {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border: 1px solid #d9e6f2;
+    border-radius: 10px;
+    background: #edf6ff;
+    color: #123b62;
+    text-align: left;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .ev-mobile-filter-toggle span { flex: 1; }
+  .ev-mobile-filter-toggle[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+  .ev-mobile-filter-toggle:focus-visible { outline: 2px solid #0760ce; outline-offset: 2px; }
+  .ev-mobile-filter-content[data-expanded="false"] { display: none; }
+  .ev-mobile-filter-content[data-expanded="true"] { display: grid; gap: 10px; margin-top: 9px; }
+  .ev-mobile-filter-content .ev-filterhead { display: none; }
+  .ev-mobile-filter-content .ev-eva-facet { margin: 12px 12px 0; }
+  .ev-mobile-filter-content .ev-eva-facet label { min-height: 34px; }
+  .ev-mobile-filter-content .ev-eva-colors button:not(.ev-filterfoot button) { min-width: 27px; min-height: 27px; }
+  .ev-catalogwrap:has(> .ev-mobile-filter) .ev-catalogmain { min-width: 0; }
+  .ev-catalogwrap:has(> .ev-mobile-filter) .ev-cataloghead { align-items: stretch; flex-direction: column; gap: 10px; }
+  .ev-eva-catalogue .ev-eva-search { display: grid; grid-template-columns: minmax(0,1fr) minmax(105px,auto); }
+  .ev-cataloghead .ev-eva-search label, .ev-cataloghead .ev-eva-search input { min-width: 0; }
+  .ev-cataloghead .ev-eva-search input { width: 100%; font-size: 16px; }
+  .ev-eva-search select { max-width: 100%; font-size: 16px; }
+}
+@media (max-width: 360px) {
+  .ev-eva-catalogue .ev-eva-search { grid-template-columns: minmax(0,1fr); }
+}
