@@ -903,3 +903,8 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-site .ev-detailactions > .ev-btnblue svg { flex-shrink: 0; }
   .ev-site .ev-detailactions > .ev-whatsapp { grid-column: 1 / -1; }
 }
+
+@media (max-width: 900px) {
+  .ev-mobile-drawer[open] { scrollbar-width:none; }
+  .ev-mobile-drawer[open]::-webkit-scrollbar { display:none; }
+}
