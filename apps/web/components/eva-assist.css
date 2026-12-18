@@ -38,8 +38,8 @@
 .eva-chat-product-copy p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
 .eva-chat-product-copy dt { font-weight:700; }
 .eva-chat-product-copy dd { margin:0 0 3px; }
-.eva-chat-product a { display:grid; place-items:center; min-height:34px; padding:4px; border:1px solid var(--eva-blue); border-radius:8px; color:#0756bd; text-align:center; font-size:12px; font-weight:700; }
-.eva-chat-product a:last-child { background:var(--eva-blue); color:#fff; }
+.eva-chat-product :is(a,button) { display:grid; place-items:center; min-height:34px; padding:4px; border:1px solid var(--eva-blue); border-radius:8px; color:#0756bd; text-align:center; font-size:12px; font-weight:700; }
+.eva-chat-product :is(a,button):last-child { background:var(--eva-blue); color:#fff; }
 @media (max-width:520px) {
   .eva-chat .eva-chat-expand { display:none; }
   .eva-chat-panel.expanded { width:calc(100vw - 16px); height:min(540px,calc(100dvh - 79px)); }
@@ -73,3 +73,12 @@
   .eva-chat-panel { width:calc(100vw - 16px); height:min(540px,calc(100dvh - 79px)); }
   .eva-chat .eva-chat-expand { display:none; }
 }
+
+.eva-chat-inline-quote { color:#0756bd; background:none; border:0; padding:6px 0 0; text-decoration:underline; }
+.eva-chat-rfq { display:grid; gap:9px; margin-top:12px; padding:13px; border:1px solid #dce8f5; border-radius:14px; background:#fff; }
+.eva-chat-rfq header { display:flex; justify-content:space-between; align-items:center; }
+.eva-chat-rfq header button { border:0; background:transparent; color:inherit; width:36px; height:36px; display:grid; place-items:center; }
+.eva-chat-rfq label { display:grid; gap:4px; font-size:13px; }
+.eva-chat-rfq :is(input:not([type=checkbox]),textarea) { box-sizing:border-box; width:100%; padding:8px; border:1px solid #c8d8ea; border-radius:8px; font:16px system-ui,sans-serif; color:inherit; }
+.eva-chat-rfq .eva-chat-consent { display:flex; align-items:center; gap:7px; }
+.eva-chat-rfq-submit { border:0; color:white; background:#0866e8; padding:10px; border-radius:9px; }

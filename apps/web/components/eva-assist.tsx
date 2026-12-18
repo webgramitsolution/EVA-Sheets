@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { AssistReply } from "../lib/eva-assist-knowledge";
 import type { AssistProduct } from "../lib/eva-assist-products";
+import { inquiryApiOrigin } from "../lib/inquiry-api";
 import { MaterialArt } from "./material-art";
 import "./eva-assist.css";
 
@@ -22,6 +23,8 @@ const actions = [
 export default function EvaAssist() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [quote, setQuote] = useState<string | null>(null);
+  const quoteForm = useRef<HTMLFormElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [message, setMessage] = useState("");
@@ -53,6 +56,13 @@ export default function EvaAssist() {
   // Only navigation into the private admin area closes the public widget.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [path]);
+  useEffect(() => {
+    if (open && quote !== null) {
+      quoteForm.current?.scrollIntoView({block:"nearest"});
+      quoteForm.current?.querySelector("input")?.focus({preventScroll:true});
+    }
+  }, [open, quote]);
+
   async function send(text: string) {
     const body = text.trim();
     if (!body || requestPending.current) return;
@@ -92,14 +102,17 @@ export default function EvaAssist() {
       <div ref={scroll} className="eva-chat-scroll">
         <div className="eva-chat-intro"><div><strong>Hi! I’m Eva Assist.</strong><p>{welcome}</p></div></div>
         <div className="eva-chat-quick">{actions.map(([label,Icon])=>label==="Get a Quote"
-          ? <Link key={label} href="/request-quote" onClick={dismiss}><Icon size={17}/>{label}</Link>
+          ? <button type="button" key={label} onClick={()=>setQuote("")}><Icon size={17}/>{label}</button>
           : <button type="button" disabled={pending} key={label} onClick={()=>void send(label)}><Icon size={17}/>{label}</button>)}</div>
         <div className="eva-chat-history" role="log" aria-label="Conversation">
           {messages.map((item,index)=><div key={index} className="eva-chat-turn"><div className={"eva-chat-message "+item.role}><p>{item.text}</p>
-            {item.link&&<Link href={item.link.href} onClick={dismiss}>{item.link.label} →</Link>}
-          </div>{!!item.products?.length&&<EvaProductCarousel products={item.products} onNavigate={dismiss}/>}</div>)}
+            {item.link&&(item.link.href==="/request-quote"
+              ? <button className="eva-chat-inline-quote" type="button" onClick={()=>setQuote("")}>{item.link.label} →</button>
+              : <Link href={item.link.href} onClick={dismiss}>{item.link.label} →</Link>)}
+          </div>{!!item.products?.length&&<EvaProductCarousel products={item.products} onNavigate={dismiss} onQuote={setQuote}/>}</div>)}
           {pending&&<p role="status" className="eva-chat-typing">Eva Assist is typing…</p>}
         </div>
+        {quote!==null&&<EvaQuoteForm key={quote} product={quote} formRef={quoteForm} onClose={()=>setQuote(null)}/>}
       </div>
       <footer className="eva-chat-controls">
         {error&&<p role="alert" className="eva-chat-error">{error}</p>}
@@ -112,7 +125,7 @@ export default function EvaAssist() {
   </div>;
 }
 
-function EvaProductCarousel({products,onNavigate}:{products:AssistProduct[];onNavigate:()=>void}) {
+function EvaProductCarousel({products,onNavigate,onQuote}:{products:AssistProduct[];onNavigate:()=>void;onQuote:(product:string)=>void}) {
   const rail = useRef<HTMLDivElement>(null);
   function move(direction: number) {
     const track = rail.current;
@@ -140,8 +153,61 @@ function EvaProductCarousel({products,onNavigate}:{products:AssistProduct[];onNa
             : <p>{product.description}</p>}
         </div>
         <Link href={"/products/"+encodeURIComponent(product.slug)} onClick={onNavigate}>View Product</Link>
-        <Link href={"/request-quote?product="+encodeURIComponent(product.name)} onClick={onNavigate}>Request Quote</Link>
+        <button type="button" onClick={()=>onQuote(product.name)}>Request Quote</button>
       </article>)}
     </div>
   </section>;
+}
+
+function EvaQuoteForm({product,formRef,onClose}:{product:string;formRef:React.Ref<HTMLFormElement>;onClose:()=>void}) {
+  const sending = useRef(false);
+  const [pending,setPending] = useState(false);
+  const [error,setError] = useState("");
+  const [result,setResult] = useState<{reference:string; confirmationEmail?:string} | null>(null);
+
+  async function submit(event:React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending.current) return;
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
+    const phone = String(form.get("phone") ?? "").trim();
+    const requirement = String(form.get("requirement") ?? "").trim();
+    if (name.length < 2 || requirement.length < 2 || phone.replace(/\D/g,"").length < 8) {
+      setError("Enter your name, a valid phone number and your requirement.");
+      return;
+    }
+    sending.current = true;
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch(inquiryApiOrigin+"/api/rfq",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name,email,phone,company:"Not specified",product:product || requirement.slice(0,200).trim(),quantity:"To be confirmed",message:requirement}),
+        signal:AbortSignal.timeout(45000),
+      });
+      const reply = await response.json();
+      if (!response.ok || typeof reply.reference !== "string") throw Error("Enquiry unavailable");
+      setResult(reply);
+    } catch {
+      setError("We couldn’t confirm your submission. Please try again in a moment.");
+    } finally {
+      sending.current = false;
+      setPending(false);
+    }
+  }
+
+  return <form ref={formRef} className="eva-chat-rfq" onSubmit={submit}>
+    <header><strong>Request a Quote</strong><button type="button" onClick={onClose} disabled={pending} aria-label="Close quote form"><X size={17}/></button></header>
+    {result ? <p role="status">Thanks! Our team will contact you soon. Reference <strong>{result.reference}</strong>. {result.confirmationEmail==="sent" ? "We sent a confirmation to your email." : "Your enquiry was saved, but we couldn’t confirm email delivery."}</p> : <>
+      <label>Name<input name="name" autoComplete="name" required minLength={2} maxLength={120}/></label>
+      <label>Phone number<input name="phone" type="tel" autoComplete="tel" required maxLength={40}/></label>
+      <label>Email<input name="email" type="email" autoComplete="email" required maxLength={200}/></label>
+      <label>What do you need?<textarea name="requirement" defaultValue={product} required minLength={2} maxLength={3000} rows={3} placeholder="Product, size or quantity"/></label>
+      <label className="eva-chat-consent"><input type="checkbox" required/> I agree to be contacted about this enquiry.</label>
+      {error&&<p role="alert" className="eva-chat-error">{error}</p>}
+      <button className="eva-chat-rfq-submit" type="submit" disabled={pending}>{pending?"Sending…":"Submit enquiry"}</button>
+    </>}
+  </form>;
 }
