@@ -79,7 +79,7 @@ const inlineEditor=["Quotation","Customer Quotation","Product","Edit Product"].i
 function field(name:string,key:string,value="",type="text",required=true){return <label className="eva-field">{name}<input name={key} type={type} required={required} defaultValue={value} placeholder={name}/></label>}
 function actionButton(label:string,cb:()=>void){return <button className="eva-action" onClick={cb}>{label}</button>}
 if(!ready)return <div className="eva-wait">Loading…</div>;
-if(!user)return <div className="eva-login"><div className="eva-login-layout"><form className="eva-loginbox" onSubmit={login}><div className="eva-brand">◩ EVA <b>Rubber</b><small>SHEET SOLUTIONS</small></div><p className="eva-overline">ADMIN CRM · SECURE ACCESS</p><h1>Welcome back</h1><p>Log in to manage enquiries, products and quotations.</p>{field("Email address","email","","email")}<label className="eva-field eva-login-password">Password<span className="eva-password-input">
+if(!user)return <div className="eva-login"><div className="eva-login-layout"><form className="eva-loginbox" onSubmit={login}><div className="eva-brand">◩ EVA <b>Rubber</b><small>SHEET SOLUTIONS</small></div><h1>Welcome back</h1>{field("Email address","email","","email")}<label className="eva-field eva-login-password">Password<span className="eva-password-input">
 <input name="password" type={showPassword?"text":"password"} autoComplete="current-password" placeholder="Password" required/>
 <button type="button" aria-label={showPassword?"Hide password":"Show password"} onClick={()=>setShowPassword(visible=>!visible)}>
 {showPassword?<EyeOff size={19} aria-hidden="true"/>:<Eye size={19} aria-hidden="true"/>}
