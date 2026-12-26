@@ -295,3 +295,12 @@ body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { dis
  .eva-login-layout{grid-template-columns:minmax(0,1fr);width:min(460px,calc(100% - 28px))}
  .eva-login-photo{display:none}
 }
+
+@media (min-width: 801px) {
+ .eva-crm .eva-sidebar { display:flex; flex-direction:column; box-sizing:border-box; height:100dvh; overflow:hidden; }
+ .eva-sidebar > .eva-brand, .eva-sidebar > .eva-bottom { flex:none; }
+ .eva-sidebar > nav { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+ .eva-sidebar > nav > button { flex:none; }
+ .eva-sidebar > nav:is(:hover,:focus-within) { scrollbar-color:#96aabe transparent; }
+ .eva-sidebar > .eva-bottom { margin-top:8px; }
+}
