@@ -50,7 +50,7 @@ export async function SheetCategoryPage({category}:{category:Category}) {
     const spec=(key:string)=>specs.find(([label])=>label.trim().toLowerCase().startsWith(key))?.[1];
     const image=product.imageFiles?.[0];
     return {
-      slug:product.slug,title:product.name,description:product.description,art:category.art,
+      slug:product.slug,title:product.name,description:product.description,art:category.art,price:product.price,
       photo:image?api+"/api/products/images/"+image.id:undefined,specs,
       colors:(spec("color")||spec("colour")||"").split(/[,/]/).map(color=>color.trim()).filter(Boolean),
       thickness:range(spec("thickness"),/\s*mm$/i),density:range(spec("density"),/\s*kg\s*\/\s*m[³3]$/i),

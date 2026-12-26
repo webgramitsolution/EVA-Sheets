@@ -1,6 +1,7 @@
 import type { ArtVariant } from "../components/material-art";
 
 export type SheetCard = {
+  price?: string | number | null;
   slug:string;
   title:string;
   art:ArtVariant;

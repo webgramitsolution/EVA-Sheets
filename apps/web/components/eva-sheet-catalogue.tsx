@@ -1,4 +1,5 @@
 "use client";
+import { productPriceLabel } from "../lib/product-price";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -43,7 +44,7 @@ export function EvaSheetCatalogue({items,title,category,unavailable=false,fourAc
         const href=p.href??"/products/"+p.slug;
         return <article key={p.slug}>
         <Link className="ev-catalogimage" href={href||quoteHref} aria-label={p.title}>{p.photo?<img src={p.photo} alt={p.title} className="ev-realproductimage" loading="lazy"/>:<MaterialArt variant={p.art}/>}</Link>
-        <div><h3>{p.title}</h3>{p.description&&<p>{p.description}</p>}<ul>{p.specs?.map(([key,value])=><li key={key}><Layers size={14}/>{key}: {value}</li>)}
+        <div><h3>{p.title}</h3>{p.description&&<p>{p.description}</p>}<p className="ev-product-price">{productPriceLabel(p.price)}</p><ul>{p.specs?.map(([key,value])=><li key={key}><Layers size={14}/>{key}: {value}</li>)}
           {!p.specs&&p.thickness&&<li><Layers size={14}/>Thickness: {p.slug==="eva-custom-grade"?"As required":label(p.thickness)+" mm"}</li>}
           {!p.specs&&p.thickness&&<li><Layers size={14}/>{p.density?"Density: "+label(p.density)+" kg/m³":products.find(x=>x.slug===p.slug)?.highlights[0]}</li>}
           {!p.specs&&p.colors.length>0&&<li><Layers size={14}/>Colors: {p.colors.length>3?"Multiple":p.colors.join(", ")}</li>}

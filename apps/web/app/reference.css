@@ -908,3 +908,5 @@ body{font-family:Inter,Arial,sans-serif!important;color:var(--ev-ink);font-size:
   .ev-mobile-drawer[open] { scrollbar-width:none; }
   .ev-mobile-drawer[open]::-webkit-scrollbar { display:none; }
 }
+
+.ev-site .ev-product-price { color:#12558d; font-weight:750; margin:8px 0; }
