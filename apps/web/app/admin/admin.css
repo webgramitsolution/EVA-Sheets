@@ -279,9 +279,19 @@ body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { dis
 .eva-lead-view .eva-action { display:inline-flex; align-items:center; gap:7px; }
 .eva-lead-view .eva-action[aria-pressed="true"] { background:#075ee8; border-color:#075ee8; color:#fff; }
 
-.eva-login-password{display:block}
+.eva-loginbox .eva-field.eva-login-password{display:grid}
 .eva-password-input{display:block;position:relative}
 .eva-loginbox .eva-password-input input{box-sizing:border-box;width:100%;padding-right:48px}
 .eva-password-input button{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:transparent;color:#173b61;cursor:pointer}
 .eva-password-input button:hover{background:#e3efff}
 .eva-password-input button:focus-visible{outline:2px solid #0866e8;outline-offset:-2px}
+
+.eva-login-layout{display:grid;grid-template-columns:minmax(0,460px) minmax(0,560px);width:min(1020px,calc(100% - 32px));border-radius:22px;overflow:hidden;box-shadow:0 25px 80px #0018}
+.eva-login-layout .eva-loginbox{box-sizing:border-box;width:100%;min-width:0;border-radius:0;box-shadow:none;padding:clamp(28px,5vw,52px)}
+.eva-login-photo{min-width:0;background:#102942 url("/media/factory.webp") center/cover no-repeat}
+.eva-loginbox .eva-field input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-weight:400}
+.eva-loginbox .eva-password-input input{padding-right:48px}
+@media(max-width:720px){
+ .eva-login-layout{grid-template-columns:minmax(0,1fr);width:min(460px,calc(100% - 28px))}
+ .eva-login-photo{display:none}
+}
