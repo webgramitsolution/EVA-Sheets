@@ -1,6 +1,6 @@
 "use client";
 import React,{useEffect,useRef,useState} from "react";
-import { BarChart3, Box, CalendarCheck, ClipboardList, FileText, Gauge, Layers, Mail, Settings, ShieldCheck, ShoppingCart, SquareKanban, Users, Globe2 } from "lucide-react";
+import { BarChart3, Box, CalendarCheck, ClipboardList, Eye, EyeOff, FileText, Gauge, Layers, Mail, Settings, ShieldCheck, ShoppingCart, SquareKanban, Users, Globe2 } from "lucide-react";
 import SalesPipeline,{ stages } from "../../components/sales-pipeline";
 import CrmOverview from "../../components/crm-overview";
 import { CrmRecordSummary, FollowUpSchedule, crmStatus, displayStatus, matchScheduleDay } from "../../components/crm-record-summary";
@@ -29,6 +29,7 @@ const show=(v:any)=>v===undefined||v===null?"—":String(v);
 export default function AdminPage(){
 const[user,setUser]=useState<Row|null>(null),[ready,setReady]=useState(false),[tab,setTab]=useState("Dashboard"),[data,setData]=useState<any>(null),[error,setError]=useState(""),[search,setSearch]=useState(""),[modal,setModal]=useState(""),[selected,setSelected]=useState<Row|null>(null),[saving,setSaving]=useState(false),[leadDetail,setLeadDetail]=useState<Row|null>(null),[attached,setAttached]=useState<Row[]>([]);
 useEffect(()=>{api("/api/auth/me").then(r=>setUser(r.user)).catch(()=>{}).finally(()=>setReady(true))},[]);
+const [showPassword,setShowPassword]=useState(false);
 const requestVersion=useRef(0);
 const [leadView,setLeadView]=useState<"inquiries"|"pipeline">("inquiries");
 const showPipeline=tab==="Leads & Inquiries"&&leadView==="pipeline";
@@ -44,7 +45,7 @@ async function load(){
  }catch(e){if(version===requestVersion.current)setError(String(e))}
 }
 function selectTab(next:string){if(next!==tab){requestVersion.current++;setData(null);setSearch("");setRecordFilter("");setPage(1);setLeadDetail(null);setRecordDetail(null);setScheduledDay("");setLeadView("inquiries");setTab(next)}}
-async function login(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setSaving(true);setError("");try{const body=Object.fromEntries(new FormData(e.currentTarget));const r=await api("/api/auth/login",{method:"POST",body:JSON.stringify(body)});setUser(r.user)}catch(e){setError(String(e))}finally{setSaving(false)}}
+async function login(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setSaving(true);setError("");try{const body=Object.fromEntries(new FormData(e.currentTarget));const r=await api("/api/auth/login",{method:"POST",body:JSON.stringify(body)});setUser(r.user);setShowPassword(false)}catch(e){setError(e instanceof TypeError ? "Could not reach the CRM. Please refresh and try again." : String(e))}finally{setSaving(false)}}
 async function logout(){await api("/api/auth/logout",{method:"POST"});setUser(null)}
 async function editLead(row:Row,status:string){
  let lossReason:string|undefined;
@@ -78,7 +79,12 @@ const inlineEditor=["Quotation","Customer Quotation","Product","Edit Product"].i
 function field(name:string,key:string,value="",type="text",required=true){return <label className="eva-field">{name}<input name={key} type={type} required={required} defaultValue={value} placeholder={name}/></label>}
 function actionButton(label:string,cb:()=>void){return <button className="eva-action" onClick={cb}>{label}</button>}
 if(!ready)return <div className="eva-wait">Loading…</div>;
-if(!user)return <div className="eva-login"><form className="eva-loginbox" onSubmit={login}><div className="eva-brand">◩ EVA <b>Rubber</b><small>SHEET SOLUTIONS</small></div><p className="eva-overline">ADMIN CRM · SECURE ACCESS</p><h1>Welcome back</h1><p>Log in to manage enquiries, products and quotations.</p>{field("Email address","email","","email")}{field("Password","password","","password")}{error&&<div className="eva-error">{error}</div>}<button className="eva-primary" disabled={saving}>{saving?"Signing in…":"Sign in to CRM →"}</button></form></div>;
+if(!user)return <div className="eva-login"><form className="eva-loginbox" onSubmit={login}><div className="eva-brand">◩ EVA <b>Rubber</b><small>SHEET SOLUTIONS</small></div><p className="eva-overline">ADMIN CRM · SECURE ACCESS</p><h1>Welcome back</h1><p>Log in to manage enquiries, products and quotations.</p>{field("Email address","email","","email")}<label className="eva-login-password">Password<span className="eva-password-input">
+<input name="password" type={showPassword?"text":"password"} autoComplete="current-password" required/>
+<button type="button" aria-label={showPassword?"Hide password":"Show password"} onClick={()=>setShowPassword(visible=>!visible)}>
+{showPassword?<EyeOff size={19} aria-hidden="true"/>:<Eye size={19} aria-hidden="true"/>}
+</button>
+</span></label>{error&&<div className="eva-error">{error}</div>}<button className="eva-primary" disabled={saving}>{saving?"Signing in…":"Sign in to CRM →"}</button></form></div>;
 const ActiveIcon=icons[tabs.indexOf(tab)]??Gauge;
 return <div className="eva-crm"><aside className="eva-sidebar" tabIndex={0} aria-label="CRM sidebar"><div className="eva-brand"><span className="eva-brandmark" aria-hidden="true"/><span>EVA <b>Rubber</b><small>SHEET SOLUTIONS</small></span></div><nav aria-label="CRM modules">{tabs.map((s,i)=>{const Icon=icons[i];return <button className={tab===s?"active":""} aria-current={tab===s?"page":undefined} key={s} onClick={()=>selectTab(s)}><Icon size={18}/>{s}</button>})}</nav><div className="eva-bottom"><b>{user.name}</b><small>{user.role}</small><button onClick={logout}>↪ Sign out</button></div></aside><main className="eva-main" tabIndex={0} aria-label="CRM workspace"><div hidden={inlineEditor}><header className="eva-header"><div className="eva-heading"><ActiveIcon size={25} aria-hidden="true"/><div><h1>{tab==="Dashboard"?"Welcome, "+user.name:tab}</h1>{tab==="Dashboard"&&<p>Manage leads, quotations, customers and orders.</p>}</div></div><div className="eva-toolbar"><span className="eva-connected">● CRM Connected</span><button onClick={load}>↻ Refresh</button><button className="eva-primary" onClick={()=>open("Lead")}>+ Add Lead</button><span className="eva-profile">{user.name?.[0]||"A"}</span> {user.name}</div></header>{error&&<div className="eva-error">{error}</div>}
 {tab==="Dashboard"&&data&&<CrmOverview data={data} onCreate={open} onLeads={()=>selectTab("Leads & Inquiries")} onPipeline={()=>{selectTab("Leads & Inquiries");setLeadView("pipeline")}} onOpen={viewLead}/>}
