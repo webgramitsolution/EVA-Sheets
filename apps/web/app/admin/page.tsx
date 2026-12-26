@@ -44,7 +44,7 @@ async function load(){
   if(version===requestVersion.current)setData(result);
  }catch(e){if(version===requestVersion.current)setError(String(e))}
 }
-function selectTab(next:string){if(next!==tab){requestVersion.current++;setData(null);setSearch("");setRecordFilter("");setPage(1);setLeadDetail(null);setRecordDetail(null);setScheduledDay("");setLeadView("inquiries");setTab(next)}}
+function selectTab(next:string){if(next!==tab){requestVersion.current++;setModal("");setSelected(null);setError("");setData(null);setSearch("");setRecordFilter("");setPage(1);setLeadDetail(null);setRecordDetail(null);setScheduledDay("");setLeadView("inquiries");setTab(next)}}
 async function login(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setSaving(true);setError("");try{const body=Object.fromEntries(new FormData(e.currentTarget));const r=await api("/api/auth/login",{method:"POST",body:JSON.stringify(body)});setUser(r.user);setShowPassword(false)}catch(e){setError(e instanceof TypeError ? "Could not reach the CRM. Please refresh and try again." : String(e))}finally{setSaving(false)}}
 async function logout(){await api("/api/auth/logout",{method:"POST"});setUser(null)}
 async function editLead(row:Row,status:string){
