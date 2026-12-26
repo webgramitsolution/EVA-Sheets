@@ -312,3 +312,5 @@ body:has(.eva-crm,.eva-login,.eva-wait) :is(.ev-top,.ev-header,.ev-footer) { dis
  }
  .eva-sidebar > .eva-bottom { margin-top:8px; }
 }
+
+.eva-sidebar > .eva-bottom > button { display:block; width:100%; min-height:40px; text-align:center; }
