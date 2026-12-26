@@ -1,3 +1,5 @@
+import { products as catalogueProducts } from "../lib/catalog";
+import { evaSheetCards } from "../lib/sheet-cards";
 import { ProductCatalogue, type ViewProduct } from "./product-catalogue";
 import { findCategory } from "../lib/product-categories";
 
@@ -30,4 +32,25 @@ export async function PublishedProducts({ category, title, showEmpty = false }: 
       };
     });
   return items.length || showEmpty ? <ProductCatalogue items={items} title={title} categorySlug={category}/> : null;
+}
+
+export async function CatalogueListing() {
+  const published = await loadPublishedProducts();
+  const items = new Map<string, ViewProduct>(
+    catalogueProducts.map(product => [product.slug, {
+      ...product,
+      art: evaSheetCards.find(card => card.slug === product.slug)?.art,
+    }]),
+  );
+
+  for (const product of published ?? []) {
+    const slug = product.category?.slug || "";
+    items.set(product.slug, {
+      ...product,
+      category: slug.includes("rubber") ? "rubber" : "eva",
+      art: findCategory(slug)?.art ?? items.get(product.slug)?.art,
+    });
+  }
+
+  return <ProductCatalogue items={[...items.values()]} title="Product Catalogue"/>;
 }
