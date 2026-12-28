@@ -301,16 +301,20 @@ body .eva-login{display:block;box-sizing:border-box;width:100%;min-height:100dvh
 @media (min-width: 801px) {
  .eva-crm .eva-sidebar { display:flex; flex-direction:column; box-sizing:border-box; height:100dvh; overflow:hidden; }
  .eva-sidebar > .eva-brand, .eva-sidebar > .eva-bottom { flex:none; }
- .eva-sidebar > nav { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
- .eva-sidebar > nav { align-content:start; }
- .eva-sidebar > nav:is(:hover,:focus-within) { scrollbar-color:#96aabe transparent; }
- @supports selector(::-webkit-scrollbar) {
-  .eva-sidebar > nav:is(:hover,:focus-within) { scrollbar-color:auto; }
-  .eva-crm .eva-sidebar > nav::-webkit-scrollbar { width:4px; }
-  .eva-crm .eva-sidebar > nav::-webkit-scrollbar-button { display:none; width:0; height:0; }
-  .eva-crm .eva-sidebar > nav:is(:hover,:focus-within)::-webkit-scrollbar-thumb { background:#96aabe; }
+ .eva-sidebar > nav {
+  flex:1;
+  min-height:0;
+  margin-right:-11px;
+  padding-right:11px;
+  align-content:start;
+  overflow:auto;
+  overscroll-behavior:contain;
  }
+ .eva-sidebar > nav:focus-visible { outline-offset:-2px; }
  .eva-sidebar > .eva-bottom { margin-top:8px; }
 }
 
 .eva-sidebar > .eva-bottom > button { display:block; width:100%; min-height:40px; text-align:center; }
+
+.eva-crm .eva-sidebar > nav { scrollbar-width:none; }
+.eva-crm .eva-sidebar > nav::-webkit-scrollbar { display:none; }
