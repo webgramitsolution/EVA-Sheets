@@ -310,7 +310,7 @@ body .eva-login{display:block;box-sizing:border-box;width:100%;min-height:100dvh
   overflow:auto;
   overscroll-behavior:contain;
  }
- .eva-sidebar > nav:focus-visible { outline-offset:-2px; }
+
  .eva-sidebar > .eva-bottom { margin-top:8px; }
 }
 
@@ -318,3 +318,6 @@ body .eva-login{display:block;box-sizing:border-box;width:100%;min-height:100dvh
 
 .eva-crm .eva-sidebar > nav { scrollbar-width:none; }
 .eva-crm .eva-sidebar > nav::-webkit-scrollbar { display:none; }
+
+.eva-crm .eva-sidebar > nav:focus-visible { outline:none; box-shadow:inset -2px 0 #5282ad; }
+.eva-password-input input::-ms-reveal { display:none; }
