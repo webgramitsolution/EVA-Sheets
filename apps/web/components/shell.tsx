@@ -4,14 +4,8 @@ import {usePathname} from "next/navigation";
 import {ArrowRight,ArrowUpRight,ChevronDown,ChevronRight,Factory,FileText,House,Layers,Mail,Phone,MapPin,Menu,ShieldCheck,UsersRound,X,MessageCircle,Linkedin,Youtube,Instagram} from "lucide-react";
 import {useEffect,useRef,useState} from "react";
 import { companyPhone, companyPhoneHref, companyEmail, companyEmailHref, whatsappInquiry } from "../lib/company-contact";
-const links:[string,string][]=[["Home","/"],["About Us","/about"],["Products","/products"],["Industries","/industries"],["Quality","/quality"],["Resources","/resources"],["Contact Us","/contact"]];
+const links:[string,string][]=[["Home","/"],["About Us","/about"],["Products","/products/eva-sheets"],["Industries","/industries"],["Quality","/quality"],["Resources","/resources"],["Contact Us","/contact"]];
 export function Brand(){return <Link className="ev-brand" href="/" aria-label="EVA Rubber Sheet Solutions homepage"><span className="ev-brandicon"><i/><i/></span><span className="ev-brandwords">EVA Rubber<small>SHEET SOLUTIONS</small></span></Link>}
-const productLinks = [
-  ["All Products", "/products"],
-  ["EVA Sheets", "/products/eva-sheets"],
-  ["Rubber Sheets", "/products/rubber-sheets"],
-];
-
 const mobileIcons = [House, UsersRound, Layers, Factory, ShieldCheck, FileText, Phone];
 
 export function Header() {
@@ -19,7 +13,7 @@ export function Header() {
   const drawer = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const selected = (href: string) => path === href || (href !== "/" && path?.startsWith(href + "/"));
+  const selected = (href: string) => path === href || (href === "/products/eva-sheets" && path?.startsWith("/products/"));
   const closeMenu = () => drawer.current?.close();
 
   useEffect(() => {
@@ -36,8 +30,7 @@ export function Header() {
         <Brand/>
         <nav className="ev-nav" aria-label="Main navigation">
           {links.map(([label,href])=><div className="ev-navitem" key={href}>
-            <Link className={selected(href)?"selected":""} href={href}>{label}{label==="Products"&&<ChevronDown size={12}/>}</Link>
-            {label==="Products"&&<div className="ev-dropdown">{productLinks.map(([name,url])=><Link key={url} href={url}>{name}</Link>)}</div>}
+            <Link className={selected(href)?"selected":""} href={href}>{label}</Link>
           </div>)}
         </nav>
         <Link href="/request-quote" className="ev-button ev-btnblue ev-headercta">Request a Quote <ArrowUpRight size={15}/></Link>
@@ -66,14 +59,7 @@ export function Header() {
                 const Icon=mobileIcons[index];
                 const text=<><Icon size={22} aria-hidden="true"/><span>{label}</span></>;
                 const active=selected(href)?"selected":"";
-                return label==="Products"?
-                  <details key={href} className="ev-mobile-products">
-                    <summary className={active}>{text}<ChevronDown size={18} aria-hidden="true"/></summary>
-                    <div className="ev-mobile-dropdown">
-                      {productLinks.map(([name,url])=><Link key={url} href={url} aria-current={path===url?"page":undefined} onClick={closeMenu}>{name}<ChevronRight size={15} aria-hidden="true"/></Link>)}
-                    </div>
-                  </details>:
-                  <Link key={href} href={href} aria-current={path===href?"page":undefined} className={active} onClick={closeMenu}>{text}<ChevronRight size={18} aria-hidden="true"/></Link>;
+                return <Link key={href} href={href} aria-current={path===href?"page":undefined} className={active} onClick={closeMenu}>{text}<ChevronRight size={18} aria-hidden="true"/></Link>;
               })}
             </nav>
             <div className="ev-mobile-drawer-actions">
@@ -98,7 +84,7 @@ export function Footer() {
     {title:"Quick Links",content:links.map(([name,href])=><Link key={href} href={href}>{name}</Link>)},
     {title:"Our Products",content:[
       ["EVA Sheets","/products/eva-sheets"],
-      ["Rubber Sheets","/products/rubber-sheets"],
+      ["Rubber Sheets","/products/industrial-rubber-sheet"],
       ["Anti-Skid Sheets","/products/category/anti-skid-rubber-sheets"],
       ["Custom Cut Sheets","/products/category/custom-cut-sheets"],
     ].map(([name,href])=><Link href={href} key={href}>{name}</Link>)},

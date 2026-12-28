@@ -1,6 +1,5 @@
-import { SheetCategoryPage } from "../../../components/sheet-category-page";
-import { findCategory } from "../../../lib/product-categories";
+import { redirect } from "next/navigation";
 
-export default function RubberSheetsPage() {
-  return <SheetCategoryPage category={findCategory("rubber-sheets")!}/>;
+export default function LegacyProductPage() {
+  redirect("/products/eva-sheets");
 }

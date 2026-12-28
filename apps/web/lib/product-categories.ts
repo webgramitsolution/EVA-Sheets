@@ -2,7 +2,7 @@ import type { ArtVariant } from "../components/material-art";
 
 export const productCategories = [
   { slug: "eva-sheets", title: "EVA Sheets", description: "Lightweight, flexible sheets in various densities, thicknesses and colors.", art: "product-stack", href: "/products/eva-sheets" },
-  { slug: "rubber-sheets", title: "Rubber Sheets", description: "Wear-resistant sheets for industrial and commercial applications.", art: "rubber", href: "/products/rubber-sheets", detailHref: "/products/industrial-rubber-sheet" },
+  { slug: "rubber-sheets", title: "Rubber Sheets", description: "Wear-resistant sheets for industrial and commercial applications.", art: "rubber", href: "/products/industrial-rubber-sheet", detailHref: "/products/industrial-rubber-sheet" },
   { slug: "anti-skid-rubber-sheets", title: "Anti-Skid Rubber Sheets", description: "Textured sheets for industrial and high-traffic surfaces.", art: "catalog-anti-skid", href: "/products/category/anti-skid-rubber-sheets" },
   { slug: "eva-co-polymer-sheets", title: "EVA Co-Polymer Sheets", description: "EVA grades for applications requiring flexibility and durability.", art: "catalog-co-polymer", href: "/products/category/eva-co-polymer-sheets" },
   { slug: "nitrile-rubber-sheets", title: "Nitrile Rubber Sheets", description: "Nitrile grades for applications with oil or abrasion exposure.", art: "catalog-nitrile", href: "/products/category/nitrile-rubber-sheets" },

@@ -1,7 +1,5 @@
-import { Suspense } from "react";
-import { SheetQuoteBanner } from "../../components/sheet-quote-banner";
-import {PageHero,CTA,FeatureRow,ShieldCheck,Layers,Settings2,Truck,Factory} from "../../components/showcase";import {CatalogueListing} from "../../components/published-products";import {ProductRange} from "../../components/product-range";
-export const dynamic="force-dynamic";
-export default function Products(){return <main className="ev-site ev-product-reference"><PageHero eyebrow="OUR PRODUCTS" title="EVA & Rubber Sheet Product Range" description="Explore material options for diverse industrial applications and custom requirements." art="range-hero" features={[{icon:ShieldCheck,label:"Material Options"},{icon:Layers,label:"Multiple Variants"},{icon:Settings2,label:"Custom Specifications"},{icon:Truck,label:"Bulk Enquiries"}]}/>
-<ProductRange/><Suspense fallback={<section className="ev-container ev-pad"><p role="status">Loading product catalogue…</p></section>}><CatalogueListing/></Suspense>
-<div className="ev-container"><FeatureRow items={[{icon:Factory,title:"Wide Range",subtitle:"For multiple applications"},{icon:ShieldCheck,title:"Quality Focus",subtitle:"Verified specifications"},{icon:Settings2,title:"Custom Sizes & Grades"},{icon:Truck,title:"B2B Supply",subtitle:"Buyer quotations"}]}/></div><SheetQuoteBanner large title="Get EVA & Rubber Sheets as per Your Requirement" description="Share your specifications and receive a tailored B2B quotation."/></main>}
+import { redirect } from "next/navigation";
+
+export default function LegacyProductPage() {
+  redirect("/products/eva-sheets");
+}
