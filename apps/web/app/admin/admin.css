@@ -321,3 +321,5 @@ body .eva-login{display:block;box-sizing:border-box;width:100%;min-height:100dvh
 
 .eva-crm .eva-sidebar > nav:focus-visible { outline:none; box-shadow:inset -2px 0 #5282ad; }
 .eva-password-input input::-ms-reveal { display:none; }
+
+.eva-sidebar > .eva-admin-home { background:transparent; border:0; border-bottom:1px solid var(--crm-line); cursor:pointer; text-align:left; }
